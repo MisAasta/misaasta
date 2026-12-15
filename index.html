@@ -3,15 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Mis aasta?</title>
-<meta name="description" content="Vana foto Eestist. Mis aastal see tehti? Iga päev 5 uut fotot aastatest 1900–2000, kõigile samad.">
+<title>Mis aasta? – Arva ära ajaloolise Eesti foto aasta</title>
+<meta name="theme-color" content="#2b2d5c">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="description" content="Kui hästi tunned Eesti ajalugu? Vaata vanu fotosid, arva ära pildistamise aasta ja võistle sõpradega. Iga päev 5 uut fotot!">
 <link rel="canonical" href="https://misaasta.github.io/misaasta/">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Mis aasta?">
-<meta property="og:title" content="Mis aasta?"><meta property="og:description" content="Vana foto Eestist. Mis aastal see tehti? Iga päev 5 uut fotot aastatest 1900–2000, kõigile samad.">
-<meta property="og:url" content="https://misaasta.github.io/misaasta/"><meta property="og:image" content="https://misaasta.github.io/misaasta/og.png">
-<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="et_EE">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23f08a4b'/%3E%3Ctext x='8' y='12.5' font-size='11' text-anchor='middle' fill='%232a2140' font-family='monospace' font-weight='bold'%3E?%3C/text%3E%3C/svg%3E">
+<meta property="og:title" content="Mis aasta? – Arva ära ajaloolise Eesti foto aasta"><meta property="og:description" content="Kui hästi tunned Eesti ajalugu? Vaata vanu fotosid, arva ära pildistamise aasta ja võistle sõpradega. Iga päev 5 uut fotot!">
+<meta property="og:url" content="https://misaasta.github.io/misaasta/"><meta property="og:image" content="https://misaasta.github.io/misaasta/og.png"><meta property="og:image:alt" content="Mis aasta? – vana foto Eestist ja küsimus: mis aastal see tehti?">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="et_EE"><meta property="og:locale:alternate" content="en_GB"><meta property="og:locale:alternate" content="ru_RU">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Mis aasta? – Arva ära ajaloolise Eesti foto aasta"><meta name="twitter:description" content="Kui hästi tunned Eesti ajalugu? Vaata vanu fotosid, arva ära pildistamise aasta ja võistle sõpradega. Iga päev 5 uut fotot!"><meta name="twitter:image" content="https://misaasta.github.io/misaasta/og.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Press+Start+2P&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -219,6 +221,38 @@ button:disabled{transform:none}
 .lbr{margin:10px 0;padding:8px 12px;border:3px solid var(--ink);background:light-dark(#fff8ec,#2a2448);text-align:left}.lbr p{margin:0 0 4px;font:700 14px var(--fb);color:var(--mute)}
 .lbr div{display:flex;justify-content:space-between;gap:10px;font-size:15px;padding:2px 0}
 .cmp .lrow{display:flex;justify-content:space-between;font-size:17px;margin:4px 0}
+.streak span .flm{width:14px;height:auto;image-rendering:pixelated;margin-top:-2px}
+.streak span.up{animation:sup .7s cubic-bezier(.2,.9,.3,1.6)}.streak span.up .flm{animation:flk .5s steps(2) 3}
+@keyframes sup{0%{transform:scale(.6)}60%{transform:scale(1.18)}100%{transform:scale(1)}}@keyframes flk{50%{transform:translateY(-2px) scaleY(1.15)}}
+.mile{margin:8px auto 0;display:inline-block;padding:6px 12px;background:#ffd23f;color:#2a1a10;border:2px solid #000;box-shadow:3px 3px 0 #000;font:700 15px "Pixelify Sans",var(--fb);animation:sup .7s cubic-bezier(.2,.9,.3,1.6)}
+.cdl{color:var(--mute);margin:8px 0 0;font-size:14px;text-align:center}.cdl b{display:block;font:400 20px/1.5 "Press Start 2P",monospace;color:var(--acc);letter-spacing:1px}
+#hcd{margin:-4px 0 6px}#hcd b{font-size:16px}
+.tools{display:flex;gap:10px;justify-content:center;margin:14px 0 0}
+.tool{width:auto;min-height:0;margin:0;padding:7px 12px;display:inline-flex;align-items:center;gap:7px;font:700 14px "Pixelify Sans",var(--fb);background:var(--card);color:var(--ink);border:2px solid var(--ink);box-shadow:3px 3px 0 var(--ink);border-radius:0}
+.tool img{width:16px;height:16px;image-rendering:pixelated}.tool b{display:inline-grid;place-items:center;width:16px;height:16px;background:var(--btn);color:#2a1a10;font:400 10px "Press Start 2P",monospace}
+.how{position:relative}.hx{position:absolute;top:2px;right:2px;width:28px;min-height:0;height:28px;margin:0;padding:0;font:700 18px/1 var(--fb);background:transparent;color:var(--mute);border:0;box-shadow:none}
+.perr{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:rgba(20,18,40,.88);color:#fff0e0;text-align:center;padding:10px}.perr p{margin:0}.perr button{width:auto;margin:0;padding:8px 16px}
+.sharebig{font-size:20px;padding:14px 10px;margin-top:16px}
+.toast{min-height:20px;margin:6px 0 0;text-align:center;font:700 15px "Pixelify Sans",var(--fb);color:light-dark(#2e7d3a,#7fdc8a)}
+.modal{position:fixed;inset:0;z-index:40;background:rgba(10,8,25,.62);display:flex;align-items:flex-start;justify-content:center;padding:max(24px,env(safe-area-inset-top)) 12px 24px;overflow:auto}
+.modal[hidden]{display:none}
+.mbox{position:relative;width:100%;max-width:460px;background:var(--card);color:var(--ink);border:3px solid #000;box-shadow:8px 8px 0 #000;padding:22px 18px 18px;animation:sup .35s ease-out}
+.mx{position:absolute;top:6px;right:6px;width:34px;height:34px;min-height:0;margin:0;padding:0;font:700 22px/1 var(--fb);background:transparent;color:var(--ink);border:0;box-shadow:none}
+.mbox h2{font:400 24px/1.2 var(--fd);margin:0 0 12px;text-align:center}.mbox h3{font:700 15px "Pixelify Sans",var(--fb);margin:16px 0 6px;color:var(--mute)}
+.sg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.sg div{border:2px solid light-dark(#000,#3a4b69);padding:7px 2px;text-align:center}
+.sg b{display:block;font:400 14px/1.7 "Press Start 2P",monospace;color:var(--acc)}.sg small{display:block;font-size:11px;line-height:1.2;color:var(--mute)}
+.dist div{display:grid;grid-template-columns:86px 1fr;align-items:center;gap:8px;margin:3px 0;font-size:12px;color:var(--mute)}
+.dist i{display:block;height:16px;background:var(--btn);border:2px solid #000;min-width:2px;box-sizing:border-box;font:400 9px/12px "Press Start 2P",monospace;color:#2a1a10;text-align:right;padding-right:3px;font-style:normal}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;max-width:300px;margin:0 auto}
+.cal button{width:auto;aspect-ratio:1;min-height:0;margin:0;padding:0;border:2px solid transparent;box-shadow:none;border-radius:0;background:var(--line)}
+.cal button.done{background:var(--btn);border-color:#000}.cal button.miss{background:light-dark(#e5d6c3,#2c2648);opacity:.75}.cal button.pre{background:transparent;border:2px dashed var(--line)}
+.cal button.today{outline:3px solid var(--acc);outline-offset:1px}
+.calw{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;max-width:300px;margin:0 auto 4px;font-size:10px;color:var(--mute);text-align:center}
+.cald{min-height:20px;text-align:center;font-size:13px;margin:8px 0 0;color:var(--ink)}
+.empty{text-align:center;color:var(--mute);margin:8px 0}
+.wrap{padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right));padding-bottom:max(32px,env(safe-area-inset-bottom))}
+@media(max-width:360px){.stats b{font-size:12px}.sg{grid-template-columns:repeat(2,minmax(0,1fr))}.tool{padding:6px 9px;font-size:13px}.lang button{padding:3px 6px;font-size:12px}}
+@media(prefers-reduced-motion:reduce){.streak span.up,.streak span.up .flm,.mile,.mbox{animation:none!important}}
 </style>
 </head>
 <body>
@@ -226,25 +260,27 @@ button:disabled{transform:none}
 <div class="flashov" id="flashov" aria-hidden="true"></div>
 <div class="scene" aria-hidden="true"><span class="bird"></span><span class="bird"></span><span class="bird"></span><div class="grass"></div><div class="snow s1"></div><div class="snow s2"></div></div>
 <canvas id="fw" aria-hidden="true"></canvas>
+<div class="modal" id="modal" hidden><div class="mbox" role="dialog" aria-modal="true"><button type="button" class="mx" id="mx" aria-label="×">×</button><div id="mbody"></div></div></div>
 <div class="wrap">
 <header><div class="brand"><h1>Mis <span>aasta?</span></h1></div><br><p data-t="sub">Vana foto Eestist. Mis aastal see tehti?</p></header>
 <div class="lang" id="lang" role="group" aria-label="Keel / Language / Язык"><button type="button" data-l="et">EST</button><button type="button" data-l="en">ENG</button><button type="button" data-l="ru">RUS</button></div>
 
 <section class="card start" id="home">
- <div class="streak" id="streak"></div>
  <h2 id="htitle">Päeva mäng</h2>
  <p id="hsub" style="color:var(--mute);margin:6px 0 0"></p>
+ <div class="streak" id="streak"></div>
  <button id="daily">Mängi tänast</button>
+ <p class="cdl" id="hcd" hidden></p>
  <button class="alt" id="practice" data-t="practice">Lõputu mäng</button>
  <button class="alt" id="friends" data-t="friends">Mängi sõbraga</button>
- <div class="stats" id="stats" hidden></div>
- <div class="how" data-t="how"><b>Kuidas mängida?</b> Vaata fotot ja allkirja, lohista ajateljel aasta paika ja vajuta <b>Paku!</b> Mida lähemal, seda rohkem punkte: täpne aasta annab 1000, 5 aastat mööda umbes 500. Päeva mängus on iga foto jaoks <b>15 sekundit</b>.</div>
+ <div class="tools"><button type="button" class="tool" id="statsbtn"><img src="chart.png" alt=""><span data-t="statsB">Statistika</span></button><button type="button" class="tool" id="helpbtn" aria-label="?"><b>?</b><span data-t="helpB">Juhend</span></button></div>
+ <div class="how" id="how" hidden><button type="button" class="hx" id="hx" aria-label="×">×</button><div data-t="how"><b>Kuidas mängida?</b> Vaata fotot ja allkirja, lohista ajateljel aasta paika ja vajuta <b>Paku!</b> Mida lähemal, seda rohkem punkte: täpne aasta annab 1000, 5 aastat mööda umbes 500. Päeva mängus on iga foto jaoks <b>15 sekundit</b>.</div></div>
 </section>
 
 <section class="card" id="play">
  <div class="top"><span class="pill" id="round">1 / 5</span><div class="dots" id="dots"></div><span id="score">0 p</span></div>
  <div class="timer" id="tmr" hidden><div class="tbar"><i id="tfill"></i></div><b id="tnum">15</b></div>
- <div class="photo" id="ph"><div class="pic"><img id="pic" alt="Vana foto Eestist"></div><p id="cap">?</p></div>
+ <div class="photo" id="ph"><div class="pic"><img id="pic" alt="Vana foto Eestist"><div class="perr" id="perr" hidden><p data-t="perr">Foto laadimine ebaõnnestus.</p><button type="button" id="pretry" data-t="pretry">Proovi uuesti</button></div></div><p id="cap">?</p></div>
  <div class="yrow"><button class="step" id="minus" aria-label="Aasta võrra varem">−</button><div class="year" id="yr">1950</div><button class="step" id="plus" aria-label="Aasta võrra hiljem">+</button></div>
  <div class="tl" id="tl">
   <div class="ruler"></div>
@@ -282,15 +318,16 @@ button:disabled{transform:none}
  <h2 id="esub"></h2>
  <div class="big" id="etot"></div>
  <div style="color:var(--mute)" data-t="of5000">punkti 5000-st</div>
- <p id="nextin" style="color:var(--mute);margin:6px 0 0;font-size:14px"></p>
+ <p class="cdl" id="nextin"></p>
  <div class="emo" id="emo"></div>
  <div class="cmp" id="cmp" hidden></div>
  <div class="streak" id="estreak" hidden></div>
  <div class="stats" id="estats" hidden></div>
- <div class="rows" id="rows"></div>
- <button id="share" data-t="share">Jaga tulemust</button>
+ <button id="share" class="sharebig" data-t="share">Jaga tulemust</button>
+ <p class="toast" id="toast" role="status" aria-live="polite"></p>
  <p id="sharehint" data-t="sharehint" hidden style="color:var(--mute);font-size:14px;margin:10px 0 4px">Kopeeri see tekst ja saada sõbrale:</p>
- <textarea id="sharebox" hidden readonly rows="3"></textarea>
+ <textarea id="sharebox" hidden readonly rows="7"></textarea>
+ <div class="rows" id="rows"></div>
  <button class="alt" id="again" data-t="again">Mängi lõputult edasi</button>
  <button class="alt" id="home2" data-t="home2">Avalehele</button>
 </section>
@@ -304,7 +341,7 @@ button:disabled{transform:none}
  <h3>Punktid</h3>
  <p>Iga foto eest saab kuni 1000 punkti, kokku kuni 5000. Mida kaugemal on pakkumine, seda kiiremini punktid kahanevad:</p>
  <table><tr><td>Täpne aasta</td><td><b>1000</b></td></tr><tr><td>1 aasta mööda</td><td><b>882</b></td></tr><tr><td>3 aastat</td><td><b>687</b></td></tr><tr><td>5 aastat</td><td><b>535</b></td></tr><tr><td>10 aastat</td><td><b>287</b></td></tr><tr><td>20 aastat</td><td><b>82</b></td></tr></table>
- <p>Ruudud tulemuses: 🎯 täpne, 🟩 kuni 3 a, 🟨 kuni 10 a, 🟧 kuni 20 a, 🟥 rohkem.</p>
+ <p>Ruudud tulemuses: 🟩 kuni 2 aastat mööda, 🟨 3–5, 🟧 6–10, 🟥 rohkem, ⬛ aeg sai otsa.</p>
  <h3>Fotod</h3>
  <p>Kõik fotod on pärit Wikimedia Commonsist ja on vabalt kasutatavad: avalik omand, CC0, CC BY või CC BY-SA. Paljud neist on sinna jõudnud Eesti arhiividest ja muuseumidest, näiteks Tallinna Linnaarhiivist ja Eesti muuseumidest. Iga foto juures on autor, litsents ja link algallikale. Fotosid on vähendatud ja allkirju lühendatud. Aasta on võetud foto kirjeldusest, mis võib vahel eksida.</p>
  <h3>Taust</h3>
@@ -322,7 +359,11 @@ button:disabled{transform:none}
 const $=id=>document.getElementById(id);
 const ruPl=(n,a,b,c)=>{const m=n%10,h=n%100;return m===1&&h!==11?a:m>=2&&m<=4&&(h<12||h>14)?b:c};
 const L10N={
-en:{friends:'Play with friends',ltitle:'Friends game',linv:'Send this link to your friends (up to 4 players):',lcopy:'Copy invite link',lnameL:'Your name',lstartB:'Start game',lleave:'Leave',
+en:{statsB:'Statistics',helpB:'How to play',perr:'The photo failed to load.',pretry:'Try again',stTitle:'Your statistics',
+stTiles:['games','current streak','longest streak','best score','average','exact years','avg. error (yrs)','photos guessed'],stDist:'Score distribution',stCal:'Last 28 days',
+stEmpty:'Nothing here yet. Play your first daily game and your stats will start to build up!',calDone:(d,t)=>`${d}: ${t} points`,calMiss:d=>`${d}: not played`,calPre:d=>`${d}: before tracking began`,calToday:d=>`${d}: today, not played yet`,
+wk:['Mo','Tu','We','Th','Fr','Sa','Su'],mile:n=>`🎉 ${n}-day streak! Well done!`,cdLabel:'Next daily game',newDay:'A new daily game is ready!',challenge:'Can you beat my score?',
+shStreak:n=>`🔥 ${n}-day streak`,shared:'Shared! ✓',friends:'Play with friends',ltitle:'Friends game',linv:'Send this link to your friends (up to 4 players):',lcopy:'Copy invite link',lnameL:'Your name',lstartB:'Start game',lleave:'Leave',
 lconn:'Connecting…',lfail:'Connection failed. Try again.',lfull:'This lobby is full (4 players).',lyou:'you',lneed:'Waiting for friends. You need at least 2 players to start.',lready:'Everyone here? Press "Start game".',
 lwaithost:n=>`Waiting for ${n} to start the game.`,lwaitp:(a,b)=>`Waiting for others… (${a}/${b})`,lplayer:'Player',lstand:'Standings',lagain:'Back to lobby',lrnd:'Guesses for this photo',linvmsg:'Play "Mis aasta?" with me! Guess the year of old Estonian photos.',sub:'Old photo from Estonia. What year was it taken?',practice:'Endless game',
 how:'<b>How to play?</b> Look at the photo and caption, drag the year into place on the timeline and press <b>Guess!</b> The closer you are, the more points: the exact year gives 1000, 5 years off about 500. In the daily game you have <b>15 seconds</b> per photo.',
@@ -336,7 +377,7 @@ about:`<h2>About the game</h2>
  <h3>Points</h3>
  <p>Each photo is worth up to 1000 points, 5000 in total. The further off your guess, the faster the points drop:</p>
  <table><tr><td>Exact year</td><td><b>1000</b></td></tr><tr><td>1 year off</td><td><b>882</b></td></tr><tr><td>3 years</td><td><b>687</b></td></tr><tr><td>5 years</td><td><b>535</b></td></tr><tr><td>10 years</td><td><b>287</b></td></tr><tr><td>20 years</td><td><b>82</b></td></tr></table>
- <p>Squares in the result: 🎯 exact, 🟩 up to 3 years, 🟨 up to 10, 🟧 up to 20, 🟥 more.</p>
+ <p>Squares in the result: 🟩 within 2 years, 🟨 3–5, 🟧 6–10, 🟥 more, ⬛ time ran out.</p>
  <h3>Photos</h3>
  <p>All photos come from Wikimedia Commons and are free to use: public domain, CC0, CC BY or CC BY-SA. Many reached it from Estonian archives and museums, such as the Tallinn City Archives. Each photo shows its author, licence and a link to the source. Photos have been resized, captions shortened and translated. The year comes from the photo's description, which can occasionally be wrong.</p>
  <h3>Background</h3>
@@ -345,14 +386,18 @@ about:`<h2>About the game</h2>
  <p>The game uses no cookies. Visits are counted anonymously by GoatCounter. Your daily score is sent anonymously for the comparison, with no name or account. Your streak and past results stay only on your own device.</p>`,
 dayTitle:n=>`Daily game #${n}`,doneSub:(t,e)=>`Done for today: ${t} points ${e}. New photos tomorrow!`,sub5:'5 photos, the same for everyone. New photos every day.',
 seeToday:"See today's result",cont:"Continue today's game",play:"Play today's game",
-streak:n=>`🔥 ${n} ${n===1?'day':'days'} in a row`,streak0:'🔥 Start a streak: play every day',best:n=>`Best: ${n}`,tiles:['games','average','best','longest 🔥'],
+streak:n=>`${n} ${n===1?'day':'days'} in a row`,streak0:'Start a streak: play every day',best:n=>`Best: ${n}`,tiles:['games','average','best','longest 🔥'],
 exact:'Spot on! 🎯',near:d=>`So close! Only ${d} ${d===1?'year':'years'} off`,good:d=>`Good! ${d} years off`,off:d=>`${d} years off`,
 photo:'Photo',pd:'public domain',unk:'unknown author',next:'Next photo',result:'See result',nextIn:(h,m)=>`New photos in ${h} h ${m} min.`,
 first:"You're the first player today!",better:pc=>`You did better than ${pc}% of today's players`,played:(n,a)=>`Played today: <b>${n}</b> · average: <b>${a}</b> pts`,
 verd:['history expert! 🏆','a pretty good eye!','better luck next time!'],dayV:(n,v)=>`Daily game #${n}: ${v}`,hd:['Photo (correct year)','Your guess'],exactS:'exact!',offS:d=>`${d} yr off`,
 endless:'endless',copied:'Copied! ✓',loading:'Loading photos…',fail:'Could not load the photos',retry:'Try reloading the page.',
 cnt:n=>`${n}+ photos from 1900–2000.`,tappi:'BULLSEYE!',alt:'Old photo from Estonia',minus:'One year earlier',plus:'One year later',year:'Year',pts:' pts'},
-ru:{friends:'Играть с друзьями',ltitle:'Игра с друзьями',linv:'Отправь эту ссылку друзьям (до 4 игроков):',lcopy:'Скопировать ссылку',lnameL:'Твоё имя',lstartB:'Начать игру',lleave:'Выйти',
+ru:{statsB:'Статистика',helpB:'Как играть',perr:'Не удалось загрузить фото.',pretry:'Попробовать снова',stTitle:'Твоя статистика',
+stTiles:['игр','текущая серия','лучшая серия','лучший результат','среднее','точных лет','ср. ошибка (лет)','фото угадано'],stDist:'Распределение очков',stCal:'Последние 28 дней',
+stEmpty:'Пока пусто. Сыграй первую игру дня, и здесь появится статистика!',calDone:(d,t)=>`${d}: ${t} очков`,calMiss:d=>`${d}: не сыграно`,calPre:d=>`${d}: до начала статистики`,calToday:d=>`${d}: сегодня, ещё не сыграно`,
+wk:['Пн','Вт','Ср','Чт','Пт','Сб','Вс'],mile:n=>`🎉 ${n} ${ruPl(n,'день','дня','дней')} подряд! Так держать!`,cdLabel:'Следующая игра дня',newDay:'Новая игра дня уже готова!',challenge:'Сможешь побить мой результат?',
+shStreak:n=>`🔥 ${n} ${ruPl(n,'день','дня','дней')} подряд`,shared:'Отправлено! ✓',friends:'Играть с друзьями',ltitle:'Игра с друзьями',linv:'Отправь эту ссылку друзьям (до 4 игроков):',lcopy:'Скопировать ссылку',lnameL:'Твоё имя',lstartB:'Начать игру',lleave:'Выйти',
 lconn:'Подключение…',lfail:'Не удалось подключиться. Попробуй ещё раз.',lfull:'Это лобби заполнено (4 игрока).',lyou:'ты',lneed:'Ждём друзей. Для начала нужно минимум 2 игрока.',lready:'Все на месте? Нажми «Начать игру».',
 lwaithost:n=>`Ждём, пока ${n} начнёт игру.`,lwaitp:(a,b)=>`Ждём остальных… (${a}/${b})`,lplayer:'Игрок',lstand:'Итоги',lagain:'Назад в лобби',lrnd:'Ответы на это фото',linvmsg:'Сыграй со мной в «Mis aasta?»! Угадай год старых эстонских фото.',sub:'Старое фото из Эстонии. В каком году его сняли?',practice:'Бесконечная игра',
 how:'<b>Как играть?</b> Посмотри на фото и подпись, передвинь год на шкале времени и нажми <b>Ответить!</b> Чем ближе, тем больше очков: точный год даёт 1000, ошибка в 5 лет — около 500. В игре дня на каждое фото даётся <b>15 секунд</b>.',
@@ -366,7 +411,7 @@ about:`<h2>Об игре</h2>
  <h3>Очки</h3>
  <p>За каждое фото можно получить до 1000 очков, всего до 5000. Чем дальше ответ, тем быстрее убывают очки:</p>
  <table><tr><td>Точный год</td><td><b>1000</b></td></tr><tr><td>Ошибка 1 год</td><td><b>882</b></td></tr><tr><td>3 года</td><td><b>687</b></td></tr><tr><td>5 лет</td><td><b>535</b></td></tr><tr><td>10 лет</td><td><b>287</b></td></tr><tr><td>20 лет</td><td><b>82</b></td></tr></table>
- <p>Квадратики в результате: 🎯 точно, 🟩 до 3 лет, 🟨 до 10, 🟧 до 20, 🟥 больше.</p>
+ <p>Квадратики в результате: 🟩 ошибка до 2 лет, 🟨 3–5, 🟧 6–10, 🟥 больше, ⬛ время вышло.</p>
  <h3>Фото</h3>
  <p>Все фото взяты с Wikimedia Commons и свободны для использования: общественное достояние, CC0, CC BY или CC BY-SA. Многие попали туда из эстонских архивов и музеев, например из Таллинского городского архива. У каждого фото указаны автор, лицензия и ссылка на источник. Фото уменьшены, подписи сокращены и переведены. Год взят из описания фото и иногда может быть неточным.</p>
  <h3>Фон</h3>
@@ -375,17 +420,21 @@ about:`<h2>Об игре</h2>
  <p>Игра не использует cookie. Посещения анонимно считает GoatCounter. Сумма очков игры дня отправляется для сравнения анонимно, без имени и аккаунта. Твоя серия и прошлые результаты хранятся только на твоём устройстве.</p>`,
 dayTitle:n=>`Игра дня #${n}`,doneSub:(t,e)=>`Сегодня сыграно: ${t} очков ${e}. Новые фото завтра!`,sub5:'5 фото, одинаковые для всех. Новые фото каждый день.',
 seeToday:'Посмотреть сегодняшний результат',cont:'Продолжить сегодняшнюю игру',play:'Играть сегодня',
-streak:n=>`🔥 ${n} ${ruPl(n,'день','дня','дней')} подряд`,streak0:'🔥 Начни серию: играй каждый день',best:n=>`Рекорд: ${n}`,tiles:['игр','среднее','лучший','макс. 🔥'],
+streak:n=>`${n} ${ruPl(n,'день','дня','дней')} подряд`,streak0:'Начни серию: играй каждый день',best:n=>`Рекорд: ${n}`,tiles:['игр','среднее','лучший','макс. 🔥'],
 exact:'Точно! 🎯',near:d=>`Почти! Ошибка всего ${d} ${ruPl(d,'год','года','лет')}`,good:d=>`Хорошо! Ошибка ${d} ${ruPl(d,'год','года','лет')}`,off:d=>`Ошибка ${d} ${ruPl(d,'год','года','лет')}`,
 photo:'Фото',pd:'общественное достояние',unk:'неизвестный автор',next:'Следующее фото',result:'Посмотреть результат',nextIn:(h,m)=>`Новые фото через ${h} ч ${m} мин.`,
 first:'Ты первый игрок сегодня!',better:pc=>`Ты обошёл ${pc}% сегодняшних игроков`,played:(n,a)=>`Сегодня сыграли: <b>${n}</b> · среднее: <b>${a}</b> оч.`,
 verd:['знаток истории! 🏆','отличный глаз!','в следующий раз получится лучше!'],dayV:(n,v)=>`Игра дня #${n}: ${v}`,hd:['Фото (верный год)','Твой ответ'],exactS:'точно!',offS:d=>`ошибка ${d}`,
 endless:'бесконечная',copied:'Скопировано! ✓',loading:'Загрузка фото…',fail:'Не удалось загрузить фото',retry:'Попробуй перезагрузить страницу.',
 cnt:n=>`${n}+ фото 1900–2000 годов.`,tappi:'В ТОЧКУ!',alt:'Старое фото из Эстонии',minus:'На год раньше',plus:'На год позже',year:'Год',pts:' оч.'},
-et:{lconn:'Ühendan…',lfail:'Ühendus ebaõnnestus. Proovi uuesti.',lfull:'See lobby on täis (4 mängijat).',lyou:'sina',lneed:'Ootan sõpru. Alustamiseks on vaja vähemalt 2 mängijat.',lready:'Kõik kohal? Vajuta „Alusta mängu“.',
+et:{statsB:'Statistika',helpB:'Juhend',perr:'Foto laadimine ebaõnnestus.',pretry:'Proovi uuesti',stTitle:'Sinu statistika',
+stTiles:['mängu','praegune seeria','pikim seeria','parim tulemus','keskmine','täpset aastat','keskm. viga (a)','fotot arvatud'],stDist:'Punktide jaotus',stCal:'Viimased 28 päeva',
+stEmpty:'Siin on veel tühi. Mängi oma esimene päevamäng ja statistika hakkab kogunema!',calDone:(d,t)=>`${d}: ${t} punkti`,calMiss:d=>`${d}: mängimata`,calPre:d=>`${d}: enne statistika algust`,calToday:d=>`${d}: täna, veel mängimata`,
+wk:['E','T','K','N','R','L','P'],mile:n=>`🎉 ${n} päeva järjest! Tubli!`,cdLabel:'Järgmine päevamäng',newDay:'Uus päevamäng on valmis!',challenge:'Kas suudad mind üle teha?',
+shStreak:n=>`🔥 ${n} ${n===1?'päev':'päeva'} järjest`,shared:'Jagatud! ✓',lconn:'Ühendan…',lfail:'Ühendus ebaõnnestus. Proovi uuesti.',lfull:'See lobby on täis (4 mängijat).',lyou:'sina',lneed:'Ootan sõpru. Alustamiseks on vaja vähemalt 2 mängijat.',lready:'Kõik kohal? Vajuta „Alusta mängu“.',
 lwaithost:n=>`Ootame, kuni ${n} mängu alustab.`,lwaitp:(a,b)=>`Ootan teisi… (${a}/${b})`,lplayer:'Mängija',lstand:'Tulemused',lagain:'Tagasi lobbysse',lrnd:'Selle foto pakkumised',linvmsg:'Mängi minuga „Mis aasta?“! Arva ära vanade Eesti fotode aasta.',dayTitle:n=>`Päeva mäng #${n}`,doneSub:(t,e)=>`Tänane tehtud: ${t} punkti ${e}. Uued fotod homme!`,sub5:'5 fotot, kõigile samad. Uued fotod igal päeval.',
 seeToday:'Vaata tänast tulemust',cont:'Jätka tänast mängu',play:'Mängi tänast',
-streak:n=>`🔥 ${n} ${n===1?'päev':'päeva'} järjest`,streak0:'🔥 Alusta seeriat: mängi iga päev',best:n=>`Parim: ${n}`,tiles:['mängu','keskmine','parim','pikim 🔥'],
+streak:n=>`${n} ${n===1?'päev':'päeva'} järjest`,streak0:'Alusta seeriat: mängi iga päev',best:n=>`Parim: ${n}`,tiles:['mängu','keskmine','parim','pikim 🔥'],
 exact:'Täpselt! 🎯',near:d=>`Peaaegu! Vaid ${d} a mööda`,good:d=>`Hea! ${d} aastat mööda`,off:d=>`${d} aastat mööda`,
 photo:'Foto',pd:'avalik omand',unk:'teadmata autor',next:'Järgmine foto',result:'Vaata tulemust',nextIn:(h,m)=>`Uued fotod ${h} h ${m} min pärast.`,
 first:'Oled tänase päeva esimene mängija!',better:pc=>`Said paremini kui ${pc}% tänastest mängijatest`,played:(n,a)=>`Täna mänginud: <b>${n}</b> · keskmine: <b>${a}</b> p`,
@@ -403,7 +452,9 @@ function applyStatic(){document.documentElement.lang=LANG;document.querySelector
 const N=5,pos=y=>(y-1900)+'%';
 let P=[],order=[],i=0,total=0,log=[],locked=false,mode='daily';
 const pts=d=>Math.max(0,Math.round(1000*Math.exp(-d/8)));
-const emoji=d=>d===0?'🎯':d<=3?'🟩':d<=10?'🟨':d<=20?'🟧':'🟥';
+const emoji=(d,to)=>to?'⬛':d<=2?'🟩':d<=5?'🟨':d<=10?'🟧':'🟥';
+const emoOf=rows=>rows.map(([p,g,s,to])=>typeof p.y==='number'?emoji(Math.abs(g-p.y),to):'⬜').join('');
+function track(ev){try{const gc=window.goatcounter;if(gc&&typeof gc.count==='function')gc.count({path:'ev-'+ev,title:ev,event:true})}catch(e){}}
 const tday=()=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Tallinn'}).format(new Date());
 const dayNo=d=>Math.round((Date.parse(d+'T00:00:00Z')-Date.parse('2026-12-14T00:00:00Z'))/864e5)+1;
 const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
@@ -438,13 +489,14 @@ const TL=15;let tmr=null;
 function stopT(){if(tmr){cancelAnimationFrame(tmr);tmr=null}}
 function startT(t0){stopT();$('tmr').hidden=false;
  const f=()=>{const left=Math.max(0,TL-(Date.now()-t0)/1000);$('tfill').style.transform=`scaleX(${left/TL})`;$('tnum').textContent=Math.ceil(left)+'s';$('tmr').classList.toggle('warn',left<=5);
-  if(left<=0){tmr=null;if(!locked)$('go').click();return}tmr=requestAnimationFrame(f)};f()}
-const progKey=()=>'arva-prog-'+tday();
-function saveProg(t0){if(mode==='daily')store.set(progKey(),{i,total,log:log.map(([p,g,s])=>[p.f,g,s]),t0})}
+  if(left<=0){tmr=null;if(!locked){TOUT=true;$('go').click();TOUT=false}return}tmr=requestAnimationFrame(f)};f()}
+let GDAY=null,TOUT=false;
+const progKey=()=>'arva-prog-'+(GDAY||tday());
+function saveProg(t0){if(mode==='daily')store.set(progKey(),{i,total,log:log.map(([p,g,s,to])=>[p.f,g,s,to?1:0]),t0})}
 function show(){
  $('lbr').hidden=true;$('next').disabled=false;
  const ph=$('ph');ph.classList.remove('drop');void ph.offsetWidth;ph.classList.add('drop');
- const p=order[i];locked=false;$('pic').src=p.f;$('cap').textContent=C(p);$('round').textContent=`${i+1} / ${order.length}`;
+ const p=order[i];locked=false;$('perr').hidden=true;$('pic').onerror=()=>{if(order[i]===p&&!locked)$('perr').hidden=false};$('pic').src=p.f;$('cap').textContent=C(p);$('round').textContent=`${i+1} / ${order.length}`;
  $('ph').classList.toggle('flip',i%2===1);$('sl').disabled=false;$('minus').disabled=false;$('plus').disabled=false;$('sl').value=1950;setG(1950);
  $('mka').hidden=true;$('gapl').hidden=true;$('yr').style.color='';$('mka').style.background='';$('gapl').style.background='';$('hint').hidden=false;$('ask').hidden=false;$('res').hidden=true;dots();
  const n=order[i+1];if(n){const im=new Image();im.src=n.f}
@@ -452,28 +504,79 @@ function show(){
  stopT();$('tmr').hidden=true;$('tmr').classList.remove('warn');
  if(mode==='daily'){const pr=store.get(progKey());let t0=pr&&pr.i===i&&pr.t0?pr.t0:0;
   const go=()=>{if(!t0){t0=Date.now();saveProg(t0)}startT(t0)};
-  if(t0)go();else if($('pic').complete&&$('pic').naturalWidth)go();else{$('pic').onload=()=>{$('pic').onload=null;go()};setTimeout(()=>{if(!t0&&!locked&&order[i]===p)go()},4000)}}
- else if(mode==='lobby'){let st=0;const go=()=>{if(st)return;st=1;startT(Date.now())};$('lbr').hidden=true;$('next').disabled=false;if($('pic').complete&&$('pic').naturalWidth)go();else{$('pic').onload=()=>{$('pic').onload=null;go()};setTimeout(()=>{if(order[i]===p&&!locked)go()},4000)}}
+  if(t0)go();else if($('pic').complete&&$('pic').naturalWidth)go();else{$('pic').onload=()=>{$('pic').onload=null;if(order[i]===p&&!locked)go()}}}
+ else if(mode==='lobby'){let st=0;const go=()=>{if(st)return;st=1;startT(Date.now())};$('lbr').hidden=true;$('next').disabled=false;if($('pic').complete&&$('pic').naturalWidth)go();else{$('pic').onload=()=>{$('pic').onload=null;if(order[i]===p&&!locked)go()}}}
 }
 function begin(m){
- mode=m;const d=tday();
+ mode=m;const d=tday();GDAY=m==='daily'?d:null;
  if(m==='daily')order=dailyPick(dayNo(d));else{let seen=store.get('arva-seen')||[];let pool=P.filter(p=>!seen.includes(p.f));if(pool.length<N){seen=[];pool=P}order=shuffle(pool).slice(0,N);store.set('arva-seen',seen.concat(order.map(p=>p.f)))}
  i=0;total=0;log=[];
- if(m==='daily'){const pr=store.get(progKey());if(pr){i=pr.i;total=pr.total;log=pr.log.map(([f,g,s])=>[P.find(p=>p.f===f)||{f,t:'?',y:g},g,s])}}
+ if(m==='daily'){const pr=store.get(progKey());if(pr&&Array.isArray(pr.log)){i=pr.i;total=pr.total;log=pr.log.map(([f,g,s,to])=>[P.find(p=>p.f===f)||{f,t:'?',y:g},g,s,to?1:0])}else track('daily-start')}
+ else track('endless-start');
  $('score').textContent=total+T('pts');view('play');if(i>=order.length){end();return}show();
 }
-function streak(){const st=store.get('arva-streak')||{n:0,last:'',best:0};const d=tday(),y=new Date(Date.parse(d+'T00:00:00Z')-864e5).toISOString().slice(0,10);const n=(st.last===d||st.last===y)?st.n:0;return {n,best:Math.max(st.best||0,st.n||0),today:st.last===d}}
-function streakHTML(el){const s=streak();el.innerHTML='';const a=document.createElement('span');if(s.n>0){a.textContent=T('streak',s.n)}else{a.className='off';a.textContent=T('streak0')}el.append(a);if(s.best>1){const b=document.createElement('span');b.className='off';b.textContent=T('best',s.best);el.append(b)}}
-function stats(el){const res=[];for(let k=0;k<localStorage.length;k++){const key=localStorage.key(k);if(/^arva-\d{4}-\d\d-\d\d$/.test(key)){const r=store.get(key);if(r&&typeof r.total==='number')res.push(r.total)}}
+const addDays=(d,n)=>new Date(Date.parse(d+'T00:00:00Z')+n*864e5).toISOString().slice(0,10);
+function dayResults(){const out={};try{for(let k=0;k<localStorage.length;k++){const key=localStorage.key(k);if(/^arva-\d{4}-\d\d-\d\d$/.test(key)){const r=store.get(key);if(r&&typeof r.total==='number'&&r.total>=0&&r.total<=5000)out[key.slice(5)]=r}}}catch(e){}return out}
+function streak(){const D=dayResults(),st=store.get('arva-streak')||{},today=tday(),yest=addDays(today,-1);
+ let n=0,c=D[today]?today:D[yest]?yest:null;while(c&&D[c]){n++;c=addDays(c,-1)}
+ if((st.last===today||st.last===yest)&&+st.n>n)n=+st.n;
+ let best=0,run=0,prev=null;for(const d of Object.keys(D).sort()){run=prev&&addDays(prev,1)===d?run+1:1;best=Math.max(best,run);prev=d}
+ return {n,best:Math.max(best,n,+st.best||0),today:!!D[today]}}
+function streakHTML(el,up,mile){const s=streak();el.innerHTML='';const a=document.createElement('span');const im=document.createElement('img');im.src='flame.png';im.alt='';im.className='flm';
+ if(s.n>0){a.append(im,T('streak',s.n))}else{a.className='off';a.append(im,T('streak0'))}if(up)a.classList.add('up');el.append(a);
+ if(s.best>1&&s.best>s.n){const b=document.createElement('span');b.className='off';b.textContent=T('best',s.best);el.append(b)}
+ if(mile){const m=document.createElement('div');m.className='mile';m.textContent=T('mile',s.n);el.append(m)}el.hidden=false}
+function stats(el){const res=Object.values(dayResults()).map(r=>r.total);
  if(!res.length){el.hidden=true;return}const st=streak();
  const tl=T('tiles'),tiles=[[res.length,tl[0]],[Math.round(res.reduce((a,b)=>a+b,0)/res.length),tl[1]],[Math.max(...res),tl[2]],[st.best||st.n,tl[3]]];
  el.innerHTML='';for(const [v,l] of tiles){const d=document.createElement('div'),b=document.createElement('b'),m=document.createElement('small');b.textContent=v;m.textContent=l;d.append(b,m);el.append(d)}el.hidden=false}
+const fmtD=d=>d.slice(8,10)+'.'+d.slice(5,7)+'.'+d.slice(0,4);
+function openModal(html){$('mbody').innerHTML='';if(typeof html==='string')$('mbody').innerHTML=html;else $('mbody').append(html);$('modal').hidden=false;$('mx').focus()}
+function closeModal(){$('modal').hidden=true}
+$('mx').addEventListener('click',closeModal);$('modal').addEventListener('click',e=>{if(e.target===$('modal'))closeModal()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('modal').hidden)closeModal()});
+function statsModal(){const D=dayResults(),days=Object.keys(D).sort(),st=streak(),box=document.createElement('div');
+ const h=document.createElement('h2');h.textContent=T('stTitle');box.append(h);
+ if(!days.length){const e=document.createElement('p');e.className='empty';e.textContent=T('stEmpty');box.append(e);
+  if(!D[tday()]){const b=document.createElement('button');b.textContent=T('play');b.onclick=()=>{closeModal();$('daily').click()};box.append(b)}openModal(box);return}
+ const PY={};P.forEach(p=>PY[p.f]=p.y);let ex=0,dsum=0,dn=0,photos=0;
+ const tot=days.map(d=>D[d].total);
+ for(const d of days){const lg=Array.isArray(D[d].log)?D[d].log:[];for(const e of lg){if(!Array.isArray(e))continue;photos++;const [f,g,,to]=e,y=PY[f];if(to||typeof y!=='number'||typeof g!=='number')continue;const df=Math.abs(g-y);dn++;dsum+=df;if(df===0)ex++}}
+ const tl=T('stTiles'),vals=[days.length,st.n,st.best,Math.max(...tot),Math.round(tot.reduce((a,b)=>a+b,0)/tot.length),ex,dn?(Math.round(dsum/dn*10)/10).toLocaleString(LANG):'–',photos];
+ const g=document.createElement('div');g.className='sg';vals.forEach((v,k)=>{const c=document.createElement('div'),b=document.createElement('b'),m=document.createElement('small');b.textContent=v;m.textContent=tl[k];c.append(b,m);g.append(c)});box.append(g);
+ const h2=document.createElement('h3');h2.textContent=T('stDist');box.append(h2);
+ const bins=[0,0,0,0,0];tot.forEach(t=>bins[Math.min(4,Math.floor(t/1000))]++);const mx=Math.max(1,...bins),dist=document.createElement('div');dist.className='dist';
+ bins.forEach((c,k)=>{const r=document.createElement('div'),l=document.createElement('span'),i2=document.createElement('i');l.textContent=k===4?'4000–5000':`${k*1000}–${k*1000+999}`;i2.style.width=c?Math.max(14,Math.round(100*c/mx))+'%':'2px';i2.textContent=c||'';r.append(l,i2);dist.append(r)});box.append(dist);
+ const h3=document.createElement('h3');h3.textContent=T('stCal');box.append(h3);
+ const today=tday(),first=days[0],start=addDays(today,-27),wd=(new Date(start+'T00:00:00Z').getUTCDay()+6)%7,wk=T('wk');
+ const hd=document.createElement('div');hd.className='calw';for(let k=0;k<7;k++){const sp=document.createElement('span');sp.textContent=wk[(wd+k)%7];hd.append(sp)}box.append(hd);
+ const cal=document.createElement('div');cal.className='cal';const det=document.createElement('p');det.className='cald';
+ for(let k=0;k<28;k++){const d=addDays(start,k),b=document.createElement('button');b.type='button';let tip;
+  if(D[d]){b.className='done';tip=T('calDone',fmtD(d),D[d].total)}else if(d===today){tip=T('calToday',fmtD(d))}else if(d<first){b.className='pre';tip=T('calPre',fmtD(d))}else{b.className='miss';tip=T('calMiss',fmtD(d))}
+  if(d===today)b.classList.add('today');b.title=tip;b.setAttribute('aria-label',tip);b.onclick=()=>{det.textContent=tip};cal.append(b)}
+ box.append(cal,det);openModal(box);track('stats-open')}
+$('pretry').addEventListener('click',()=>{const p=order[i];if(!p)return;$('perr').hidden=true;$('pic').src=p.f+'?r='+Date.now()});
+$('statsbtn').addEventListener('click',()=>{if(P.length)statsModal()});
+$('helpbtn').addEventListener('click',()=>{const c=document.createElement('div');c.innerHTML=`<h2>${esc(T('helpB'))}</h2><p>${LANG==='et'?ET0.how:L10N[LANG].how}</p>`;openModal(c)});
+$('hx').addEventListener('click',()=>{store.set('arva-help',1);$('how').hidden=true});
+/* päeva loendur */
+const pad2=n=>String(n).padStart(2,'0');
+function tlnParts(t){const o={};new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Tallinn',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date(t)).forEach(x=>o[x.type]=x.value);return o}
+function nextMidnight(){const D=addDays(tday(),1);for(const off of [2,3]){const t=Date.parse(D+'T00:00:00Z')-off*36e5,o=tlnParts(t);if(o.hour==='00'&&o.minute==='00'&&`${o.year}-${o.month}-${o.day}`===D)return t}return Date.parse(D+'T00:00:00Z')-2*36e5}
+let CUR=null,CDI=null;
+function cdText(){const left=Math.max(0,Math.ceil((nextMidnight()-Date.now())/1000));return `${pad2(Math.floor(left/3600))}:${pad2(Math.floor(left%3600/60))}:${pad2(left%60)}`}
+function setCd(el){el.innerHTML='';el.append(T('cdLabel'));const b=document.createElement('b');b.textContent=cdText();el.append(b)}
+function tick(){const today=tday();if(CUR&&today!==CUR){CUR=today;onNewDay();return}CUR=today;
+ if(!$('hcd').hidden)setCd($('hcd'));if(document.body.dataset.v==='end'&&mode==='daily'&&GDAY===today)setCd($('nextin'))}
+function onNewDay(){const v=document.body.dataset.v;if(v==='home')home();else if(v==='end'&&mode==='daily'){$('nextin').textContent=T('newDay')}}
+function startTicker(){if(CDI)return;CDI=setInterval(tick,1000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)tick()})}
 function home(){stopT();
  const d=tday(),r=store.get('arva-'+d);
  $('htitle').textContent=T('dayTitle',dayNo(d));
- $('hsub').textContent=r?T('doneSub',r.total,r.emo):T('sub5');
+ GDAY=null;$('hsub').textContent=r?T('doneSub',r.total,Array.isArray(r.log)?emoOf(r.log.map(([f,g,s,to])=>[P.find(p=>p.f===f)||{},g,s,to])):r.emo):T('sub5');
  $('daily').textContent=r?T('seeToday'):store.get(progKey())?T('cont'):T('play');
- streakHTML($('streak'));stats($('stats'));
+ streakHTML($('streak'));$('hcd').hidden=!r;if(r)setCd($('hcd'));
+ $('how').hidden=!!store.get('arva-help')||Object.keys(dayResults()).length>0;
  view('home');
 }
 $('sl').addEventListener('input',e=>{if(!locked)setG(+e.target.value)});
@@ -532,7 +635,7 @@ function resText(p,d){$('cap').innerHTML='';const yt=document.createElement('spa
 const hitCol=d=>d===0?'#2e9e45':d<=3?'#4caf50':d<=10?'#f2c94c':d<=20?'#f08a4b':'#e0524a';
 $('go').addEventListener('click',()=>{
  if(locked)return;locked=true;$('sl').disabled=true;$('minus').disabled=true;$('plus').disabled=true;
- const p=order[i],g=+$('sl').value,d=Math.abs(g-p.y),s=pts(d);total+=s;log.push([p,g,s]);
+ const p=order[i],g=+$('sl').value,d=Math.abs(g-p.y),s=pts(d),tmo=TOUT?1:0;total+=s;log.push([p,g,s,tmo]);
  if(mode==='lobby'&&LCH){LTO=Date.now();setTimeout(lcheck,20500);LCH.send({type:'broadcast',event:'guess',payload:{dev:LME.dev,r:i,g,s}})}
  stopT();if(mode==='daily'){i++;saveProg(0);i--}
  $('hint').hidden=true;$('ask').hidden=true;
@@ -557,44 +660,51 @@ $('go').addEventListener('click',()=>{
  requestAnimationFrame(step);
 });
 $('next').addEventListener('click',()=>{i++;if(i<order.length)show();else end()});
+const MILES=[3,7,14,30,50,100,200,365];
 function end(){
- stopT();if(mode==='daily')localStorage.removeItem(progKey());
- view('end');const emo=log.map(([p,g])=>emoji(Math.abs(g-p.y))).join('');
- if(mode==='daily'){const d=tday();if(!store.get('arva-'+d)){store.set('arva-'+d,{total,emo,log:log.map(([p,g,s])=>[p.f,g,s])});
-  const st=store.get('arva-streak')||{n:0,last:''};const y=new Date(Date.parse(d+'T00:00:00Z')-864e5).toISOString().slice(0,10);
-  const nn=st.last===y?st.n+1:1;store.set('arva-streak',{n:nn,last:d,best:Math.max(st.best||0,nn)})}}
- renderEnd(total,emo,log);
+ stopT();const d=GDAY||tday();if(mode==='daily'){try{localStorage.removeItem(progKey())}catch(e){}}
+ view('end');const emo=emoOf(log);let up=false,mile=false;
+ if(mode==='daily'&&!store.get('arva-'+d)){const before=streak().n;
+  store.set('arva-'+d,{total,emo,log:log.map(([p,g,s,to])=>[p.f,g,s,to?1:0])});
+  const st=store.get('arva-streak')||{},y=addDays(d,-1),nn=st.last===d?(+st.n||1):st.last===y?(+st.n||0)+1:1;store.set('arva-streak',{n:nn,last:d,best:Math.max(+st.best||0,nn)});
+  const after=streak().n;up=after>before;mile=up&&MILES.includes(after);store.set('arva-help',1);track('daily-complete');
+  if(mile)setTimeout(()=>confetti(90),400)}
+ if(mode==='lobby')track('lobby-complete');
+ renderEnd(total,emo,log,false,up,mile);
 }
-function nextIn(){const n=new Date(),f=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Tallinn',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(n),h=+f.find(x=>x.type==='hour').value,mi=+f.find(x=>x.type==='minute').value,left=24*60-(h*60+mi);return T('nextIn',Math.floor(left/60),left%60)}
+function nextIn_old(){const n=new Date(),f=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Tallinn',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(n),h=+f.find(x=>x.type==='hour').value,mi=+f.find(x=>x.type==='minute').value,left=24*60-(h*60+mi);return T('nextIn',Math.floor(left/60),left%60)}
 const SB_URL='https://rbmvsmftbpcczianvszt.supabase.co',SB_KEY='sb_publishable_ESCW71Dlp0xI5hrsX9yBrQ_JD8vcuJ5';
 function devId(){let d=store.get('arva-dev');if(!d){d=(crypto.randomUUID?crypto.randomUUID():'10000000-1000-4000-8000-100000000000'.replace(/[018]/g,c=>(c^crypto.getRandomValues(new Uint8Array(1))[0]&15>>c/4).toString(16)));store.set('arva-dev',d)}return d}
 async function compare(t){const el=$('cmp');el.hidden=true;if(!SB_URL||mode!=='daily')return;
- try{const r=await fetch(SB_URL+'/rest/v1/rpc/submit_score',{method:'POST',headers:{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY,'Content-Type':'application/json'},body:JSON.stringify({p_day:dayNo(tday()),p_score:t,p_dev:devId()})});
+ try{const r=await fetch(SB_URL+'/rest/v1/rpc/submit_score',{method:'POST',headers:{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY,'Content-Type':'application/json'},body:JSON.stringify({p_day:dayNo(GDAY||tday()),p_score:t,p_dev:devId()})});
   if(!r.ok)return;const st=await r.json();if(!st||!st.n)return;
   const others=st.n-1,pc=others>0?Math.round(100*st.worse/others):null,mx=Math.max(1,...st.hist),me=Math.min(9,Math.floor(t/500));
   el.innerHTML=`<p class="pc">${pc===null?T('first'):T('better',pc)}</p>`+
    `<p>${T('played',st.n,st.avg)}</p><div class="hist" aria-hidden="true">${st.hist.map((c,k)=>`<i class="${k===me?'me':''}" style="height:${Math.max(4,Math.round(100*c/mx))}%"></i>`).join('')}</div><div class="hax"><span>0</span><span>2500</span><span>5000</span></div>`;
   el.hidden=false}catch(e){}}
 let lastEnd=null;
-function renderEnd(t,emo,rows,re){
+function renderEnd(t,emo,rows,re,up,mile){
  lastEnd=[t,emo,rows];if(!re)compare(t);$('share').hidden=mode==='lobby';if(mode==='lobby'){lstand();setTimeout(()=>$('again').textContent=T('lagain'))}
  $('sharebox').hidden=true;$('sharehint').hidden=true;
- $('nextin').textContent=mode==='daily'?nextIn():'';$('estreak').hidden=mode!=='daily';if(mode==='daily')streakHTML($('estreak'));if(mode==='daily')stats($('estats'));else $('estats').hidden=true;
- if(re){$('etot').dataset.v=t;$('etot').textContent=t}else countUp($('etot'),t);$('emo').innerHTML='';[...emo].forEach((ch,k)=>{const sp=document.createElement('span');sp.textContent=ch;sp.style.animationDelay=(0.5+k*0.12)+'s';$('emo').append(sp)});if(t>=3500&&!re)setTimeout(()=>confetti(70),700);
- {const vv=T('verd'),v=t>4000?vv[0]:t>2000?vv[1]:vv[2];$('esub').textContent=mode==='daily'?T('dayV',dayNo(tday()),v):v[0].toUpperCase()+v.slice(1)}
- {const h=T('hd');$('rows').innerHTML=`<div class="hd"><span>${h[0]}</span><span>${h[1]}</span></div>`}rows.forEach(([p,g,s])=>{const r=document.createElement('div');const l=document.createElement('span');l.textContent=`${C(p)} (${p.y})`;const v=document.createElement('b');const d=typeof p.y==='number'?Math.abs(g-p.y):null;v.textContent=g;const sm=document.createElement('small');const s1=document.createElement('small');s1.textContent=d===null?'':d===0?T('exactS'):T('offS',d);sm.textContent=`+${s}${T('pts')}`;v.append(s1,sm);r.append(l,v);$('rows').append(r)});
+ $('toast').textContent='';$('nextin').textContent='';if(mode==='daily'){if(GDAY===tday())setCd($('nextin'));else $('nextin').textContent=T('newDay')}$('estreak').hidden=mode!=='daily';if(mode==='daily')streakHTML($('estreak'),up&&!re,mile&&!re);if(mode==='daily')stats($('estats'));else $('estats').hidden=true;
+ if(re){$('etot').dataset.v=t;$('etot').textContent=t}else countUp($('etot'),t);emo=emoOf(rows)||emo;$('emo').innerHTML='';[...emo].forEach((ch,k)=>{const sp=document.createElement('span');sp.textContent=ch;sp.style.animationDelay=(0.5+k*0.12)+'s';$('emo').append(sp)});if(t>=3500&&!re)setTimeout(()=>confetti(70),700);
+ {const vv=T('verd'),v=t>4000?vv[0]:t>2000?vv[1]:vv[2];$('esub').textContent=mode==='daily'?T('dayV',dayNo(GDAY||tday()),v):v[0].toUpperCase()+v.slice(1)}
+ {const h=T('hd');$('rows').innerHTML=`<div class="hd"><span>${h[0]}</span><span>${h[1]}</span></div>`}rows.forEach(([p,g,s,to])=>{const r=document.createElement('div');const l=document.createElement('span');l.textContent=`${C(p)} (${p.y})`;const v=document.createElement('b');const d=typeof p.y==='number'?Math.abs(g-p.y):null;v.textContent=g;const sm=document.createElement('small');const s1=document.createElement('small');s1.textContent=(to?'⏱ ':'')+(d===null?'':d===0?T('exactS'):T('offS',d));sm.textContent=`+${s}${T('pts')}`;v.append(s1,sm);r.append(l,v);$('rows').append(r)});
 }
-$('share').addEventListener('click',async()=>{
- const t=(mode==='daily'?`Mis aasta? #${dayNo(tday())}${streak().n>1?' 🔥'+streak().n:''}: `:`Mis aasta? (${T('endless')}): `)+`${$('etot').dataset.v}/5000\n${$('emo').textContent}\nhttps://misaasta.github.io/misaasta/`;
- const ok=()=>{$('share').textContent=T('copied');setTimeout(()=>$('share').textContent=T('share'),2000)};
- if(navigator.share&&matchMedia('(pointer:coarse)').matches){try{await navigator.share({text:t});return}catch(e){if(e.name==='AbortError')return}}
- try{await navigator.clipboard.writeText(t);ok();return}catch(e){}
- const box=$('sharebox');box.value=t;box.hidden=false;$('sharehint').hidden=false;box.focus();box.select();box.setSelectionRange(0,t.length);
- try{if(document.execCommand('copy')){ok();return}}catch(e){}
+function shareText(){const [t,,rows]=lastEnd,sq=emoOf(rows),url='https://misaasta.github.io/misaasta/'+(LANG!=='et'?'?lang='+LANG:'');
+ if(mode==='daily'){const st=streak(),lines=[`🇪🇪 Mis aasta? — ${fmtD(GDAY||tday())}`,`🏆 ${t}/5000`,sq];if(st.n>=2)lines.push(T('shStreak',st.n));return lines.join('\n')+`\n\n${T('challenge')}\n${url}`}
+ return `🇪🇪 Mis aasta? (${T('endless')})\n🏆 ${t}/5000\n${sq}\n\n${T('challenge')}\n${url}`}
+function toast(k){$('toast').textContent=T(k);clearTimeout(toast.t);toast.t=setTimeout(()=>$('toast').textContent='',3000)}
+$('share').addEventListener('click',async()=>{if(!lastEnd)return;track('share-click');
+ const t=shareText();$('toast').textContent='';
+ if(navigator.share&&matchMedia('(pointer:coarse)').matches){try{await navigator.share({text:t});toast('shared');track('share-success');return}catch(e){if(e&&e.name==='AbortError')return}}
+ try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(t);toast('copied');track('share-success');return}}catch(e){}
+ const box=$('sharebox');box.value=t;box.hidden=false;$('sharehint').hidden=false;box.focus();box.select();try{box.setSelectionRange(0,t.length)}catch(e){}
+ try{if(document.execCommand('copy')){toast('copied');track('share-success')}}catch(e){}
 });
 $('daily').addEventListener('click',()=>{
  const r=store.get('arva-'+tday());
- if(r){mode='daily';const rows=r.log.map(([f,g,s])=>[P.find(p=>p.f===f)||{t:'?',y:'?'},g,s]);view('end');renderEnd(r.total,r.emo,rows)}else begin('daily');
+ if(r){mode='daily';GDAY=tday();const rows=(Array.isArray(r.log)?r.log:[]).map(([f,g,s,to])=>[P.find(p=>p.f===f)||{t:'?',y:'?'},g,s,to]);view('end');renderEnd(r.total,r.emo,rows)}else begin('daily');
 });
 /* sõbramäng */
 let SB=null,LCH=null,LCODE=null,LME=null,LPL=[],LGAME=null,LGU={},LTO=0;const LMAX=4;
@@ -636,7 +746,7 @@ function lcheck(){if(mode!=='lobby'||!LGAME||document.body.dataset.v!=='play'||$
 function lstand(){if(!LGAME)return;const tot=LGAME.ids.map(id=>[id,Object.values(LGU).reduce((a,r)=>a+(r[id]?r[id].s:0),0),Object.values(LGU).filter(r=>r[id]).length]).sort((a,b)=>b[1]-a[1]);
  const el=$('cmp');el.innerHTML=`<p class="pc">${T('lstand')}</p>`+tot.map(([id,s,n],k)=>`<p class="lrow"><span>${['🥇','🥈','🥉','4.'][k]} ${esc(LGAME.names[id]||'?')}${id===LME.dev?' ('+T('lyou')+')':''}${n<order.length?' …':''}</span><b>${s}</b></p>`).join('');el.hidden=false}
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-$('friends').addEventListener('click',()=>joinLobby(newCode()));
+$('friends').addEventListener('click',()=>{track('lobby-create');joinLobby(newCode())});
 if(/claude/.test(location.hostname))$('friends').hidden=true;
 $('lstart').addEventListener('click',()=>{const pl=LPL.slice(0,LMAX);if(!LCH||pl.length<2)return;LCH.send({type:'broadcast',event:'start',payload:{seed:Math.floor(Math.random()*2147483647),ids:pl.map(p=>p.dev),names:Object.fromEntries(pl.map(p=>[p.dev,p.name]))}})});
 $('lleave').addEventListener('click',()=>{leaveLobby();home()});
@@ -649,12 +759,12 @@ $('home2').addEventListener('click',()=>{leaveLobby();home()});
 let back='home';$('aboutlink').addEventListener('click',e=>{e.preventDefault();if(!$('about').hidden)return;back=['home','play','end'].find(id=>!$(id).hidden)||'home';view('about')});
 $('aboutback').addEventListener('click',()=>view(back));
 function setCnt(){if(P.length)$('cnt').textContent=T('cnt',Math.floor(P.length/50)*50)}
-document.querySelectorAll('#lang button').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.l===LANG)return;LANG=b.dataset.l;try{localStorage.setItem('arva-lang',LANG)}catch(e){}
+document.querySelectorAll('#lang button').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.l===LANG)return;LANG=b.dataset.l;try{localStorage.setItem('arva-lang',LANG)}catch(e){}track('lang-'+LANG);if(!$('modal').hidden)closeModal();
  applyStatic();setCnt();const v=document.body.dataset.v;if(!P.length)return;
  if(v==='home')home();else if(v==='end'&&lastEnd)renderEnd(...lastEnd,true);else if(v==='lobby'){if(LCH)lsync();if(LCODE)$('llink').value=lurl()}
  else if(v==='play'&&order[i]){const p=order[i];$('score').textContent=total+T('pts');if($('res').hidden)$('cap').textContent=C(p);else{const lg=log[log.length-1];resText(p,Math.abs(lg[1]-p.y));lcheck()}}}));
 applyStatic();$('htitle').textContent=T('loading');$('daily').disabled=true;$('practice').disabled=true;view('home');
-Promise.all([fetch('photos.json').then(r=>r.json()),fetch('daily.json').then(r=>r.json()).catch(()=>[])]).then(([d,sc])=>{P=d;SCHED=sc;setCnt();$('daily').disabled=false;$('practice').disabled=false;const lc=new URLSearchParams(location.search).get('lobby');if(lc&&/^[A-Z0-9]{5}$/.test(lc.toUpperCase()))joinLobby(lc.toUpperCase());else home()})
+Promise.all([fetch('photos.json').then(r=>r.json()),fetch('daily.json').then(r=>r.json()).catch(()=>[])]).then(([d,sc])=>{P=d;SCHED=sc;setCnt();$('daily').disabled=false;$('practice').disabled=false;const lc=new URLSearchParams(location.search).get('lobby');startTicker();if(lc&&/^[A-Z0-9]{5}$/.test(lc.toUpperCase())){track('lobby-join');joinLobby(lc.toUpperCase())}else home()})
  .catch(()=>{$('htitle').textContent=T('fail');$('hsub').textContent=T('retry')});
 }
 </script>
