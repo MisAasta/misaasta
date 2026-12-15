@@ -207,6 +207,9 @@ button:disabled{transform:none}
 .cmp p{margin:0 0 4px;font-size:15px}.cmp .pc{font:700 18px/1.3 "Pixelify Sans",var(--fb);color:var(--acc)}
 .hist{display:flex;align-items:flex-end;gap:3px;height:56px;margin:10px 0 2px}.hist i{flex:1;background:var(--mute);opacity:.55;min-height:2px}.hist i.me{background:var(--btn);opacity:1}
 .hax{display:flex;justify-content:space-between;font-size:11px;color:var(--mute)}
+.lang{position:absolute;top:8px;right:8px;z-index:30;display:flex;gap:4px}
+.lang button{width:auto;min-height:0;height:auto;margin:0;padding:4px 8px;font:700 13px/1.2 "Pixelify Sans",var(--fb);background:rgba(25,22,50,.72);color:#fff0e0;border:2px solid #fff0e0;border-radius:0;box-shadow:none;letter-spacing:.5px}
+.lang button[aria-pressed=true]{background:var(--btn);color:#2a1a10;border-color:#2a1a10}
 </style>
 </head>
 <body>
@@ -215,16 +218,17 @@ button:disabled{transform:none}
 <div class="scene" aria-hidden="true"><span class="bird"></span><span class="bird"></span><span class="bird"></span><div class="grass"></div><div class="snow s1"></div><div class="snow s2"></div></div>
 <canvas id="fw" aria-hidden="true"></canvas>
 <div class="wrap">
-<header><div class="brand"><h1>Mis <span>aasta?</span></h1></div><br><p>Vana foto Eestist. Mis aastal see tehti?</p></header>
+<header><div class="brand"><h1>Mis <span>aasta?</span></h1></div><br><p data-t="sub">Vana foto Eestist. Mis aastal see tehti?</p></header>
+<div class="lang" id="lang" role="group" aria-label="Keel / Language / Язык"><button type="button" data-l="et">EST</button><button type="button" data-l="en">ENG</button><button type="button" data-l="ru">RUS</button></div>
 
 <section class="card start" id="home">
  <div class="streak" id="streak"></div>
  <h2 id="htitle">Päeva mäng</h2>
  <p id="hsub" style="color:var(--mute);margin:6px 0 0"></p>
  <button id="daily">Mängi tänast</button>
- <button class="alt" id="practice">Lõputu mäng</button>
+ <button class="alt" id="practice" data-t="practice">Lõputu mäng</button>
  <div class="stats" id="stats" hidden></div>
- <div class="how"><b>Kuidas mängida?</b> Vaata fotot ja allkirja, lohista ajateljel aasta paika ja vajuta <b>Paku!</b> Mida lähemal, seda rohkem punkte: täpne aasta annab 1000, 5 aastat mööda umbes 500. Päeva mängus on iga foto jaoks <b>15 sekundit</b>.</div>
+ <div class="how" data-t="how"><b>Kuidas mängida?</b> Vaata fotot ja allkirja, lohista ajateljel aasta paika ja vajuta <b>Paku!</b> Mida lähemal, seda rohkem punkte: täpne aasta annab 1000, 5 aastat mööda umbes 500. Päeva mängus on iga foto jaoks <b>15 sekundit</b>.</div>
 </section>
 
 <section class="card" id="play">
@@ -240,10 +244,10 @@ button:disabled{transform:none}
   <input type="range" id="sl" min="1900" max="2000" value="1950" aria-label="Aasta">
   <div class="mk g" id="mkg"></div>
  </div>
- <p class="hint" id="hint">Lohista ajateljel või kasuta nuppe − ja +. Foto suurendamiseks puuduta seda.</p>
- <div id="ask"><button id="go">Paku!</button></div>
+ <p class="hint" id="hint" data-t="hint">Lohista ajateljel või kasuta nuppe − ja +. Foto suurendamiseks puuduta seda.</p>
+ <div id="ask"><button id="go" data-t="go">Paku!</button></div>
  <div id="res" hidden>
-  <div class="legend"><span>Sinu pakkumine</span><span class="a" id="lga">Õige aasta</span></div>
+  <div class="legend"><span data-t="lg1">Sinu pakkumine</span><span class="a" id="lga" data-t="lg2">Õige aasta</span></div>
   <div class="verdict"><b id="rbig"></b><span class="plus" id="rplus"></span></div>
   <small class="cred" id="rcred"></small>
   <button id="next">Järgmine foto</button>
@@ -253,21 +257,22 @@ button:disabled{transform:none}
 <section class="card end" id="end" hidden>
  <h2 id="esub"></h2>
  <div class="big" id="etot"></div>
- <div style="color:var(--mute)">punkti 5000-st</div>
+ <div style="color:var(--mute)" data-t="of5000">punkti 5000-st</div>
  <p id="nextin" style="color:var(--mute);margin:6px 0 0;font-size:14px"></p>
  <div class="emo" id="emo"></div>
  <div class="cmp" id="cmp" hidden></div>
  <div class="streak" id="estreak" hidden></div>
  <div class="stats" id="estats" hidden></div>
  <div class="rows" id="rows"></div>
- <button id="share">Jaga tulemust</button>
- <p id="sharehint" hidden style="color:var(--mute);font-size:14px;margin:10px 0 4px">Kopeeri see tekst ja saada sõbrale:</p>
+ <button id="share" data-t="share">Jaga tulemust</button>
+ <p id="sharehint" data-t="sharehint" hidden style="color:var(--mute);font-size:14px;margin:10px 0 4px">Kopeeri see tekst ja saada sõbrale:</p>
  <textarea id="sharebox" hidden readonly rows="3"></textarea>
- <button class="alt" id="again">Mängi lõputult edasi</button>
- <button class="alt" id="home2">Avalehele</button>
+ <button class="alt" id="again" data-t="again">Mängi lõputult edasi</button>
+ <button class="alt" id="home2" data-t="home2">Avalehele</button>
 </section>
 
 <section class="card about" id="about" hidden>
+<div data-t="about">
  <h2>Mängust</h2>
  <p><b>Mis aasta?</b> on Eesti ajaloo fotomäng. Näed vana fotot Eestist ja pead arvama, mis aastal see tehti: 1900 kuni 2000.</p>
  <h3>Päeva mäng</h3>
@@ -281,15 +286,91 @@ button:disabled{transform:none}
  <h3>Taust</h3>
  <p>Pilvedest vaatavad alla Lydia Koidula, Friedrich Reinhold Kreutzwald, Konstantin Päts, Jakob Hurt, Carl Robert Jakobson ja Juhan Liiv.</p>
  <h3>Privaatsus</h3>
- <p>Mäng ise ei kasuta küpsiseid ega jälgi sind. Sinu tulemused ja seeria on salvestatud ainult sinu enda seadmesse.</p>
- <button class="alt" id="aboutback">Tagasi</button>
+ <p>Mäng ei kasuta küpsiseid. Külastusi loendab anonüümselt GoatCounter. Päeva mängu punktisumma saadetakse võrdluse jaoks anonüümselt, ilma nime ja kontota. Sinu seeria ja varasemad tulemused on ainult sinu enda seadmes.</p>
+</div>
+ <button class="alt" id="aboutback" data-t="back">Tagasi</button>
 </section>
 
-<footer>Fotod: Wikimedia Commons, vabade litsentsidega (avalik omand, CC0, CC BY, CC BY-SA). Autor ja litsents on iga foto juures. <span id="cnt"></span><br><a href="#" id="aboutlink">Mängust</a></footer>
+<footer><span data-t="foot">Fotod: Wikimedia Commons, vabade litsentsidega (avalik omand, CC0, CC BY, CC BY-SA). Autor ja litsents on iga foto juures.</span> <span id="cnt"></span><br><a href="#" id="aboutlink" data-t="aboutlink">Mängust</a></footer>
 </div>
 <script>
 {
 const $=id=>document.getElementById(id);
+const ruPl=(n,a,b,c)=>{const m=n%10,h=n%100;return m===1&&h!==11?a:m>=2&&m<=4&&(h<12||h>14)?b:c};
+const L10N={
+en:{sub:'Old photo from Estonia. What year was it taken?',practice:'Endless game',
+how:'<b>How to play?</b> Look at the photo and caption, drag the year into place on the timeline and press <b>Guess!</b> The closer you are, the more points: the exact year gives 1000, 5 years off about 500. In the daily game you have <b>15 seconds</b> per photo.',
+hint:'Drag on the timeline or use the − and + buttons. Tap the photo to enlarge it.',go:'Guess!',lg1:'Your guess',lg2:'Correct year',of5000:'points out of 5000',share:'Share result',
+sharehint:'Copy this text and send it to a friend:',again:'Keep playing (endless)',home2:'Home',back:'Back',aboutlink:'About',
+foot:'Photos: Wikimedia Commons, freely licensed (public domain, CC0, CC BY, CC BY-SA). The author and licence are shown with each photo.',
+about:`<h2>About the game</h2>
+ <p><b>Mis aasta?</b> ("What year?") is a photo game about Estonian history. You see an old photo from Estonia and guess the year it was taken, from 1900 to 2000.</p>
+ <h3>Daily game</h3>
+ <p>Every day there are 5 new photos, the same for all players. There is one from each era: 1900–19, 1920–39, 1940–59, 1960–79 and 1980–2000. You have 15 seconds per photo. When time runs out, the year on the slider counts as your guess. The endless game has no timer. New photos arrive at midnight Estonian time. Play every day to grow your 🔥 streak.</p>
+ <h3>Points</h3>
+ <p>Each photo is worth up to 1000 points, 5000 in total. The further off your guess, the faster the points drop:</p>
+ <table><tr><td>Exact year</td><td><b>1000</b></td></tr><tr><td>1 year off</td><td><b>882</b></td></tr><tr><td>3 years</td><td><b>687</b></td></tr><tr><td>5 years</td><td><b>535</b></td></tr><tr><td>10 years</td><td><b>287</b></td></tr><tr><td>20 years</td><td><b>82</b></td></tr></table>
+ <p>Squares in the result: 🎯 exact, 🟩 up to 3 years, 🟨 up to 10, 🟧 up to 20, 🟥 more.</p>
+ <h3>Photos</h3>
+ <p>All photos come from Wikimedia Commons and are free to use: public domain, CC0, CC BY or CC BY-SA. Many reached it from Estonian archives and museums, such as the Tallinn City Archives. Each photo shows its author, licence and a link to the source. Photos have been resized, captions shortened and translated. The year comes from the photo's description, which can occasionally be wrong.</p>
+ <h3>Background</h3>
+ <p>Looking down from the clouds are Lydia Koidula, Friedrich Reinhold Kreutzwald, Konstantin Päts, Jakob Hurt, Carl Robert Jakobson and Juhan Liiv.</p>
+ <h3>Privacy</h3>
+ <p>The game uses no cookies. Visits are counted anonymously by GoatCounter. Your daily score is sent anonymously for the comparison, with no name or account. Your streak and past results stay only on your own device.</p>`,
+dayTitle:n=>`Daily game #${n}`,doneSub:(t,e)=>`Done for today: ${t} points ${e}. New photos tomorrow!`,sub5:'5 photos, the same for everyone. New photos every day.',
+seeToday:"See today's result",cont:"Continue today's game",play:"Play today's game",
+streak:n=>`🔥 ${n} ${n===1?'day':'days'} in a row`,streak0:'🔥 Start a streak: play every day',best:n=>`Best: ${n}`,tiles:['games','average','best','longest 🔥'],
+exact:'Spot on! 🎯',near:d=>`So close! Only ${d} ${d===1?'year':'years'} off`,good:d=>`Good! ${d} years off`,off:d=>`${d} years off`,
+photo:'Photo',pd:'public domain',unk:'unknown author',next:'Next photo',result:'See result',nextIn:(h,m)=>`New photos in ${h} h ${m} min.`,
+first:"You're the first player today!",better:pc=>`You did better than ${pc}% of today's players`,played:(n,a)=>`Played today: <b>${n}</b> · average: <b>${a}</b> pts`,
+verd:['history expert! 🏆','a pretty good eye!','better luck next time!'],dayV:(n,v)=>`Daily game #${n}: ${v}`,hd:['Photo (correct year)','Your guess'],exactS:'exact!',offS:d=>`${d} yr off`,
+endless:'endless',copied:'Copied! ✓',loading:'Loading photos…',fail:'Could not load the photos',retry:'Try reloading the page.',
+cnt:n=>`${n}+ photos from 1900–2000.`,tappi:'BULLSEYE!',alt:'Old photo from Estonia',minus:'One year earlier',plus:'One year later',year:'Year',pts:' pts'},
+ru:{sub:'Старое фото из Эстонии. В каком году его сняли?',practice:'Бесконечная игра',
+how:'<b>Как играть?</b> Посмотри на фото и подпись, передвинь год на шкале времени и нажми <b>Ответить!</b> Чем ближе, тем больше очков: точный год даёт 1000, ошибка в 5 лет — около 500. В игре дня на каждое фото даётся <b>15 секунд</b>.',
+hint:'Двигай ползунок на шкале или нажимай − и +. Нажми на фото, чтобы увеличить его.',go:'Ответить!',lg1:'Твой ответ',lg2:'Верный год',of5000:'очков из 5000',share:'Поделиться результатом',
+sharehint:'Скопируй этот текст и отправь другу:',again:'Играть дальше (бесконечно)',home2:'На главную',back:'Назад',aboutlink:'Об игре',
+foot:'Фото: Wikimedia Commons, со свободными лицензиями (общественное достояние, CC0, CC BY, CC BY-SA). Автор и лицензия указаны у каждого фото.',
+about:`<h2>Об игре</h2>
+ <p><b>Mis aasta?</b> («Какой год?») — фотоигра об истории Эстонии. Ты видишь старое фото из Эстонии и угадываешь, в каком году его сняли: с 1900 по 2000.</p>
+ <h3>Игра дня</h3>
+ <p>Каждый день — 5 новых фото, одинаковых для всех игроков. По одному из каждой эпохи: 1900–19, 1920–39, 1940–59, 1960–79 и 1980–2000. На каждое фото даётся 15 секунд. Когда время выходит, засчитывается год на ползунке. В бесконечной игре таймера нет. Новые фото появляются в полночь по эстонскому времени. Играй каждый день, и твоя 🔥 серия будет расти.</p>
+ <h3>Очки</h3>
+ <p>За каждое фото можно получить до 1000 очков, всего до 5000. Чем дальше ответ, тем быстрее убывают очки:</p>
+ <table><tr><td>Точный год</td><td><b>1000</b></td></tr><tr><td>Ошибка 1 год</td><td><b>882</b></td></tr><tr><td>3 года</td><td><b>687</b></td></tr><tr><td>5 лет</td><td><b>535</b></td></tr><tr><td>10 лет</td><td><b>287</b></td></tr><tr><td>20 лет</td><td><b>82</b></td></tr></table>
+ <p>Квадратики в результате: 🎯 точно, 🟩 до 3 лет, 🟨 до 10, 🟧 до 20, 🟥 больше.</p>
+ <h3>Фото</h3>
+ <p>Все фото взяты с Wikimedia Commons и свободны для использования: общественное достояние, CC0, CC BY или CC BY-SA. Многие попали туда из эстонских архивов и музеев, например из Таллинского городского архива. У каждого фото указаны автор, лицензия и ссылка на источник. Фото уменьшены, подписи сокращены и переведены. Год взят из описания фото и иногда может быть неточным.</p>
+ <h3>Фон</h3>
+ <p>С облаков смотрят Лидия Койдула, Фридрих Рейнгольд Крейцвальд, Константин Пятс, Якоб Хурт, Карл Роберт Якобсон и Юхан Лийв.</p>
+ <h3>Конфиденциальность</h3>
+ <p>Игра не использует cookie. Посещения анонимно считает GoatCounter. Сумма очков игры дня отправляется для сравнения анонимно, без имени и аккаунта. Твоя серия и прошлые результаты хранятся только на твоём устройстве.</p>`,
+dayTitle:n=>`Игра дня #${n}`,doneSub:(t,e)=>`Сегодня сыграно: ${t} очков ${e}. Новые фото завтра!`,sub5:'5 фото, одинаковые для всех. Новые фото каждый день.',
+seeToday:'Посмотреть сегодняшний результат',cont:'Продолжить сегодняшнюю игру',play:'Играть сегодня',
+streak:n=>`🔥 ${n} ${ruPl(n,'день','дня','дней')} подряд`,streak0:'🔥 Начни серию: играй каждый день',best:n=>`Рекорд: ${n}`,tiles:['игр','среднее','лучший','макс. 🔥'],
+exact:'Точно! 🎯',near:d=>`Почти! Ошибка всего ${d} ${ruPl(d,'год','года','лет')}`,good:d=>`Хорошо! Ошибка ${d} ${ruPl(d,'год','года','лет')}`,off:d=>`Ошибка ${d} ${ruPl(d,'год','года','лет')}`,
+photo:'Фото',pd:'общественное достояние',unk:'неизвестный автор',next:'Следующее фото',result:'Посмотреть результат',nextIn:(h,m)=>`Новые фото через ${h} ч ${m} мин.`,
+first:'Ты первый игрок сегодня!',better:pc=>`Ты обошёл ${pc}% сегодняшних игроков`,played:(n,a)=>`Сегодня сыграли: <b>${n}</b> · среднее: <b>${a}</b> оч.`,
+verd:['знаток истории! 🏆','отличный глаз!','в следующий раз получится лучше!'],dayV:(n,v)=>`Игра дня #${n}: ${v}`,hd:['Фото (верный год)','Твой ответ'],exactS:'точно!',offS:d=>`ошибка ${d}`,
+endless:'бесконечная',copied:'Скопировано! ✓',loading:'Загрузка фото…',fail:'Не удалось загрузить фото',retry:'Попробуй перезагрузить страницу.',
+cnt:n=>`${n}+ фото 1900–2000 годов.`,tappi:'В ТОЧКУ!',alt:'Старое фото из Эстонии',minus:'На год раньше',plus:'На год позже',year:'Год',pts:' оч.'},
+et:{dayTitle:n=>`Päeva mäng #${n}`,doneSub:(t,e)=>`Tänane tehtud: ${t} punkti ${e}. Uued fotod homme!`,sub5:'5 fotot, kõigile samad. Uued fotod igal päeval.',
+seeToday:'Vaata tänast tulemust',cont:'Jätka tänast mängu',play:'Mängi tänast',
+streak:n=>`🔥 ${n} ${n===1?'päev':'päeva'} järjest`,streak0:'🔥 Alusta seeriat: mängi iga päev',best:n=>`Parim: ${n}`,tiles:['mängu','keskmine','parim','pikim 🔥'],
+exact:'Täpselt! 🎯',near:d=>`Peaaegu! Vaid ${d} a mööda`,good:d=>`Hea! ${d} aastat mööda`,off:d=>`${d} aastat mööda`,
+photo:'Foto',pd:'avalik omand',unk:'teadmata autor',next:'Järgmine foto',result:'Vaata tulemust',nextIn:(h,m)=>`Uued fotod ${h} h ${m} min pärast.`,
+first:'Oled tänase päeva esimene mängija!',better:pc=>`Said paremini kui ${pc}% tänastest mängijatest`,played:(n,a)=>`Täna mänginud: <b>${n}</b> · keskmine: <b>${a}</b> p`,
+verd:['ajaloo ekspert! 🏆','päris hea silm!','järgmine kord läheb paremini!'],dayV:(n,v)=>`Päeva mäng #${n}: ${v}`,hd:['Foto (õige aasta)','Sinu pakkumine'],exactS:'täpne!',offS:d=>`${d} a mööda`,
+endless:'lõputu',copied:'Kopeeritud! ✓',loading:'Laen fotosid…',fail:'Fotode laadimine ebaõnnestus',retry:'Proovi lehte uuesti laadida.',
+cnt:n=>`Kogus ${n}+ fotot aastatest 1900–2000.`,tappi:'TÄPPI!',alt:'Vana foto Eestist',minus:'Aasta võrra varem',plus:'Aasta võrra hiljem',year:'Aasta',pts:' p'}};
+let LANG=(()=>{const q=new URLSearchParams(location.search).get('lang');if(['et','en','ru'].includes(q))return q;try{const s=localStorage.getItem('arva-lang');if(['et','en','ru'].includes(s))return s}catch(e){}
+ const ls=(navigator.languages||[navigator.language||'et']).map(x=>String(x).slice(0,2).toLowerCase());if(ls.includes('et'))return 'et';if(ls[0]==='ru')return 'ru';return 'en'})();
+const T=(k,...a)=>{const v=(L10N[LANG]&&L10N[LANG][k]!==undefined?L10N[LANG][k]:L10N.et[k]);return typeof v==='function'?v(...a):v};
+const C=p=>LANG==='en'&&p.te?p.te:LANG==='ru'&&p.tr?p.tr:p.t;
+const ET0={};document.querySelectorAll('[data-t]').forEach(e=>ET0[e.dataset.t]=e.innerHTML);
+function applyStatic(){document.documentElement.lang=LANG;document.querySelectorAll('[data-t]').forEach(e=>{const k=e.dataset.t;e.innerHTML=LANG==='et'?ET0[k]:(L10N[LANG][k]!==undefined?L10N[LANG][k]:ET0[k])});
+ $('pic').alt=T('alt');$('minus').setAttribute('aria-label',T('minus'));$('plus').setAttribute('aria-label',T('plus'));$('sl').setAttribute('aria-label',T('year'));
+ document.querySelectorAll('#lang button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.l===LANG)))}
 const N=5,pos=y=>(y-1900)+'%';
 let P=[],order=[],i=0,total=0,log=[],locked=false,mode='daily';
 const pts=d=>Math.max(0,Math.round(1000*Math.exp(-d/8)));
@@ -333,7 +414,7 @@ const progKey=()=>'arva-prog-'+tday();
 function saveProg(t0){if(mode==='daily')store.set(progKey(),{i,total,log:log.map(([p,g,s])=>[p.f,g,s]),t0})}
 function show(){
  const ph=$('ph');ph.classList.remove('drop');void ph.offsetWidth;ph.classList.add('drop');
- const p=order[i];locked=false;$('pic').src=p.f;$('cap').textContent=p.t;$('round').textContent=`${i+1} / ${order.length}`;
+ const p=order[i];locked=false;$('pic').src=p.f;$('cap').textContent=C(p);$('round').textContent=`${i+1} / ${order.length}`;
  $('ph').classList.toggle('flip',i%2===1);$('sl').disabled=false;$('minus').disabled=false;$('plus').disabled=false;$('sl').value=1950;setG(1950);
  $('mka').hidden=true;$('gapl').hidden=true;$('yr').style.color='';$('mka').style.background='';$('gapl').style.background='';$('hint').hidden=false;$('ask').hidden=false;$('res').hidden=true;dots();
  const n=order[i+1];if(n){const im=new Image();im.src=n.f}
@@ -348,19 +429,19 @@ function begin(m){
  if(m==='daily')order=dailyPick(dayNo(d));else{let seen=store.get('arva-seen')||[];let pool=P.filter(p=>!seen.includes(p.f));if(pool.length<N){seen=[];pool=P}order=shuffle(pool).slice(0,N);store.set('arva-seen',seen.concat(order.map(p=>p.f)))}
  i=0;total=0;log=[];
  if(m==='daily'){const pr=store.get(progKey());if(pr){i=pr.i;total=pr.total;log=pr.log.map(([f,g,s])=>[P.find(p=>p.f===f)||{f,t:'?',y:g},g,s])}}
- $('score').textContent=total+' p';view('play');if(i>=order.length){end();return}show();
+ $('score').textContent=total+T('pts');view('play');if(i>=order.length){end();return}show();
 }
 function streak(){const st=store.get('arva-streak')||{n:0,last:'',best:0};const d=tday(),y=new Date(Date.parse(d+'T00:00:00Z')-864e5).toISOString().slice(0,10);const n=(st.last===d||st.last===y)?st.n:0;return {n,best:Math.max(st.best||0,st.n||0),today:st.last===d}}
-function streakHTML(el){const s=streak();el.innerHTML='';const a=document.createElement('span');if(s.n>0){a.textContent=`🔥 ${s.n} ${s.n===1?'päev':'päeva'} järjest`}else{a.className='off';a.textContent='🔥 Alusta seeriat: mängi iga päev'}el.append(a);if(s.best>1){const b=document.createElement('span');b.className='off';b.textContent=`Parim: ${s.best}`;el.append(b)}}
+function streakHTML(el){const s=streak();el.innerHTML='';const a=document.createElement('span');if(s.n>0){a.textContent=T('streak',s.n)}else{a.className='off';a.textContent=T('streak0')}el.append(a);if(s.best>1){const b=document.createElement('span');b.className='off';b.textContent=T('best',s.best);el.append(b)}}
 function stats(el){const res=[];for(let k=0;k<localStorage.length;k++){const key=localStorage.key(k);if(/^arva-\d{4}-\d\d-\d\d$/.test(key)){const r=store.get(key);if(r&&typeof r.total==='number')res.push(r.total)}}
  if(!res.length){el.hidden=true;return}const st=streak();
- const tiles=[[res.length,'mängu'],[Math.round(res.reduce((a,b)=>a+b,0)/res.length),'keskmine'],[Math.max(...res),'parim'],[st.best||st.n,'pikim 🔥']];
+ const tl=T('tiles'),tiles=[[res.length,tl[0]],[Math.round(res.reduce((a,b)=>a+b,0)/res.length),tl[1]],[Math.max(...res),tl[2]],[st.best||st.n,tl[3]]];
  el.innerHTML='';for(const [v,l] of tiles){const d=document.createElement('div'),b=document.createElement('b'),m=document.createElement('small');b.textContent=v;m.textContent=l;d.append(b,m);el.append(d)}el.hidden=false}
 function home(){stopT();
  const d=tday(),r=store.get('arva-'+d);
- $('htitle').textContent=`Päeva mäng #${dayNo(d)}`;
- $('hsub').textContent=r?`Tänane tehtud: ${r.total} punkti ${r.emo}. Uued fotod homme!`:'5 fotot, kõigile samad. Uued fotod igal päeval.';
- $('daily').textContent=r?'Vaata tänast tulemust':store.get(progKey())?'Jätka tänast mängu':'Mängi tänast';
+ $('htitle').textContent=T('dayTitle',dayNo(d));
+ $('hsub').textContent=r?T('doneSub',r.total,r.emo):T('sub5');
+ $('daily').textContent=r?T('seeToday'):store.get(progKey())?T('cont'):T('play');
  streakHTML($('streak'));stats($('stats'));
  view('home');
 }
@@ -411,8 +492,12 @@ function fireworks(quiet){const cv=$('fw'),S=innerWidth<500?4:5,W=Math.ceil(inne
   if(alive)fwRun=requestAnimationFrame(f);else{x.clearRect(0,0,W,H);fwRun=null}};
  fwRun=requestAnimationFrame(f)}
 function celebrate(){const y=$('yr');y.classList.remove('win');void y.offsetWidth;y.classList.add('win');
- const old=document.querySelector('.tappi');if(old)old.remove();const tp=document.createElement('span');tp.className='tappi';tp.textContent='TÄPPI!';$('yr').parentNode.append(tp);
+ const old=document.querySelector('.tappi');if(old)old.remove();const tp=document.createElement('span');tp.className='tappi';tp.textContent=T('tappi');$('yr').parentNode.append(tp);
  fireworks(false)}
+function resText(p,d){$('cap').innerHTML='';const yt=document.createElement('span');yt.className='yrtag';yt.textContent=p.y;$('cap').append(yt,document.createElement('br'),C(p));
+ $('rbig').textContent=d===0?T('exact'):d<=3?T('near',d):d<=10?T('good',d):T('off',d);
+ const c=$('rcred');c.textContent=`${C(p)}. ${T('photo')}: ${p.a==='teadmata autor'?T('unk'):p.a}, ${p.l==='Public domain'?T('pd'):p.l}, `;const a=document.createElement('a');a.href=p.u;a.textContent='Wikimedia Commons';a.target='_blank';a.rel='noopener';c.append(a);
+ $('next').textContent=i===order.length-1?T('result'):T('next')}
 const hitCol=d=>d===0?'#2e9e45':d<=3?'#4caf50':d<=10?'#f2c94c':d<=20?'#f08a4b':'#e0524a';
 $('go').addEventListener('click',()=>{
  if(locked)return;locked=true;$('sl').disabled=true;$('minus').disabled=true;$('plus').disabled=true;
@@ -424,12 +509,10 @@ $('go').addEventListener('click',()=>{
  const finish=()=>{
   m.style.left=pos(p.y);m.style.background=col;m.classList.add('land');yr.textContent=p.y;yr.style.color=col;
   gl.style.left=pos(Math.min(g,p.y));gl.style.width=d+'%';gl.style.background=col;gl.hidden=d===0;
-  $('score').textContent=total+' p';$('cap').innerHTML='';const yt=document.createElement('span');yt.className='yrtag';yt.textContent=p.y;$('cap').append(yt,document.createElement('br'),p.t);
-  $('rbig').textContent=d===0?'Täpselt! 🎯':d<=3?`Peaaegu! Vaid ${d} a mööda`:d<=10?`Hea! ${d} aastat mööda`:`${d} aastat mööda`;
+  $('score').textContent=total+T('pts');resText(p,d);
   $('rplus').textContent='+'+s;if(d===0)celebrate();else if(d<=3)confetti(40);
-  const c=$('rcred');c.textContent=`${p.t}. Foto: ${p.a}, ${p.l.replace('Public domain','avalik omand')}, `;const a=document.createElement('a');a.href=p.u;a.textContent='Wikimedia Commons';a.target='_blank';a.rel='noopener';c.append(a);
   $('lga').style.setProperty('--c',col);
-  $('res').hidden=false;$('next').textContent=i===order.length-1?'Vaata tulemust':'Järgmine foto';$('next').focus();
+  $('res').hidden=false;$('next').focus();
  };
  if(d===0){finish();return}
  const D=Math.min(2600,450+d*30),t0=performance.now(),from=g,to=p.y;
@@ -450,27 +533,28 @@ function end(){
   const nn=st.last===y?st.n+1:1;store.set('arva-streak',{n:nn,last:d,best:Math.max(st.best||0,nn)})}}
  renderEnd(total,emo,log);
 }
-function nextIn(){const n=new Date(),f=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Tallinn',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(n),h=+f.find(x=>x.type==='hour').value,mi=+f.find(x=>x.type==='minute').value,left=24*60-(h*60+mi);return `Uued fotod ${Math.floor(left/60)} h ${left%60} min pärast.`}
+function nextIn(){const n=new Date(),f=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Tallinn',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(n),h=+f.find(x=>x.type==='hour').value,mi=+f.find(x=>x.type==='minute').value,left=24*60-(h*60+mi);return T('nextIn',Math.floor(left/60),left%60)}
 const SB_URL='https://rbmvsmftbpcczianvszt.supabase.co',SB_KEY='sb_publishable_ESCW71Dlp0xI5hrsX9yBrQ_JD8vcuJ5';
 function devId(){let d=store.get('arva-dev');if(!d){d=(crypto.randomUUID?crypto.randomUUID():'10000000-1000-4000-8000-100000000000'.replace(/[018]/g,c=>(c^crypto.getRandomValues(new Uint8Array(1))[0]&15>>c/4).toString(16)));store.set('arva-dev',d)}return d}
 async function compare(t){const el=$('cmp');el.hidden=true;if(!SB_URL||mode!=='daily')return;
  try{const r=await fetch(SB_URL+'/rest/v1/rpc/submit_score',{method:'POST',headers:{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY,'Content-Type':'application/json'},body:JSON.stringify({p_day:dayNo(tday()),p_score:t,p_dev:devId()})});
   if(!r.ok)return;const st=await r.json();if(!st||!st.n)return;
   const others=st.n-1,pc=others>0?Math.round(100*st.worse/others):null,mx=Math.max(1,...st.hist),me=Math.min(9,Math.floor(t/500));
-  el.innerHTML=(pc===null?'<p class="pc">Oled tänase päeva esimene mängija!</p>':`<p class="pc">Said paremini kui ${pc}% tänastest mängijatest</p>`)+
-   `<p>Täna mänginud: <b>${st.n}</b> · keskmine: <b>${st.avg}</b> p</p><div class="hist" aria-hidden="true">${st.hist.map((c,k)=>`<i class="${k===me?'me':''}" style="height:${Math.max(4,Math.round(100*c/mx))}%"></i>`).join('')}</div><div class="hax"><span>0</span><span>2500</span><span>5000</span></div>`;
+  el.innerHTML=`<p class="pc">${pc===null?T('first'):T('better',pc)}</p>`+
+   `<p>${T('played',st.n,st.avg)}</p><div class="hist" aria-hidden="true">${st.hist.map((c,k)=>`<i class="${k===me?'me':''}" style="height:${Math.max(4,Math.round(100*c/mx))}%"></i>`).join('')}</div><div class="hax"><span>0</span><span>2500</span><span>5000</span></div>`;
   el.hidden=false}catch(e){}}
-function renderEnd(t,emo,rows){
- compare(t);
+let lastEnd=null;
+function renderEnd(t,emo,rows,re){
+ lastEnd=[t,emo,rows];if(!re)compare(t);
  $('sharebox').hidden=true;$('sharehint').hidden=true;
  $('nextin').textContent=mode==='daily'?nextIn():'';$('estreak').hidden=mode!=='daily';if(mode==='daily')streakHTML($('estreak'));if(mode==='daily')stats($('estats'));else $('estats').hidden=true;
- countUp($('etot'),t);$('emo').innerHTML='';[...emo].forEach((ch,k)=>{const sp=document.createElement('span');sp.textContent=ch;sp.style.animationDelay=(0.5+k*0.12)+'s';$('emo').append(sp)});if(t>=3500)setTimeout(()=>confetti(70),700);
- {const v=t>4000?'ajaloo ekspert! 🏆':t>2000?'päris hea silm!':'järgmine kord läheb paremini!';$('esub').textContent=mode==='daily'?`Päeva mäng #${dayNo(tday())}: ${v}`:v[0].toUpperCase()+v.slice(1)}
- $('rows').innerHTML='<div class="hd"><span>Foto (õige aasta)</span><span>Sinu pakkumine</span></div>';rows.forEach(([p,g,s])=>{const r=document.createElement('div');const l=document.createElement('span');l.textContent=`${p.t} (${p.y})`;const v=document.createElement('b');const d=typeof p.y==='number'?Math.abs(g-p.y):null;v.textContent=g;const sm=document.createElement('small');const s1=document.createElement('small');s1.textContent=d===null?'':d===0?'täpne!':`${d} a mööda`;sm.textContent=`+${s} p`;v.append(s1,sm);r.append(l,v);$('rows').append(r)});
+ if(re){$('etot').dataset.v=t;$('etot').textContent=t}else countUp($('etot'),t);$('emo').innerHTML='';[...emo].forEach((ch,k)=>{const sp=document.createElement('span');sp.textContent=ch;sp.style.animationDelay=(0.5+k*0.12)+'s';$('emo').append(sp)});if(t>=3500&&!re)setTimeout(()=>confetti(70),700);
+ {const vv=T('verd'),v=t>4000?vv[0]:t>2000?vv[1]:vv[2];$('esub').textContent=mode==='daily'?T('dayV',dayNo(tday()),v):v[0].toUpperCase()+v.slice(1)}
+ {const h=T('hd');$('rows').innerHTML=`<div class="hd"><span>${h[0]}</span><span>${h[1]}</span></div>`}rows.forEach(([p,g,s])=>{const r=document.createElement('div');const l=document.createElement('span');l.textContent=`${C(p)} (${p.y})`;const v=document.createElement('b');const d=typeof p.y==='number'?Math.abs(g-p.y):null;v.textContent=g;const sm=document.createElement('small');const s1=document.createElement('small');s1.textContent=d===null?'':d===0?T('exactS'):T('offS',d);sm.textContent=`+${s}${T('pts')}`;v.append(s1,sm);r.append(l,v);$('rows').append(r)});
 }
 $('share').addEventListener('click',async()=>{
- const t=(mode==='daily'?`Mis aasta? #${dayNo(tday())}${streak().n>1?' 🔥'+streak().n:''}: `:'Mis aasta? (lõputu): ')+`${$('etot').dataset.v}/5000\n${$('emo').textContent}\nhttps://misaasta.github.io/misaasta/`;
- const ok=()=>{$('share').textContent='Kopeeritud! ✓';setTimeout(()=>$('share').textContent='Jaga tulemust',2000)};
+ const t=(mode==='daily'?`Mis aasta? #${dayNo(tday())}${streak().n>1?' 🔥'+streak().n:''}: `:`Mis aasta? (${T('endless')}): `)+`${$('etot').dataset.v}/5000\n${$('emo').textContent}\nhttps://misaasta.github.io/misaasta/`;
+ const ok=()=>{$('share').textContent=T('copied');setTimeout(()=>$('share').textContent=T('share'),2000)};
  if(navigator.share&&matchMedia('(pointer:coarse)').matches){try{await navigator.share({text:t});return}catch(e){if(e.name==='AbortError')return}}
  try{await navigator.clipboard.writeText(t);ok();return}catch(e){}
  const box=$('sharebox');box.value=t;box.hidden=false;$('sharehint').hidden=false;box.focus();box.select();box.setSelectionRange(0,t.length);
@@ -485,9 +569,14 @@ $('again').addEventListener('click',()=>begin('practice'));
 $('home2').addEventListener('click',home);
 let back='home';$('aboutlink').addEventListener('click',e=>{e.preventDefault();if(!$('about').hidden)return;back=['home','play','end'].find(id=>!$(id).hidden)||'home';view('about')});
 $('aboutback').addEventListener('click',()=>view(back));
-$('htitle').textContent='Laen fotosid…';$('daily').disabled=true;$('practice').disabled=true;view('home');
-Promise.all([fetch('photos.json').then(r=>r.json()),fetch('daily.json').then(r=>r.json()).catch(()=>[])]).then(([d,sc])=>{P=d;SCHED=sc;$('cnt').textContent=`Kogus ${Math.floor(P.length/50)*50}+ fotot aastatest 1900–2000.`;$('daily').disabled=false;$('practice').disabled=false;home()})
- .catch(()=>{$('htitle').textContent='Fotode laadimine ebaõnnestus';$('hsub').textContent='Proovi lehte uuesti laadida.'});
+function setCnt(){if(P.length)$('cnt').textContent=T('cnt',Math.floor(P.length/50)*50)}
+document.querySelectorAll('#lang button').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.l===LANG)return;LANG=b.dataset.l;try{localStorage.setItem('arva-lang',LANG)}catch(e){}
+ applyStatic();setCnt();const v=document.body.dataset.v;if(!P.length)return;
+ if(v==='home')home();else if(v==='end'&&lastEnd)renderEnd(...lastEnd,true);
+ else if(v==='play'&&order[i]){const p=order[i];$('score').textContent=total+T('pts');if($('res').hidden)$('cap').textContent=C(p);else{const lg=log[log.length-1];resText(p,Math.abs(lg[1]-p.y))}}}));
+applyStatic();$('htitle').textContent=T('loading');$('daily').disabled=true;$('practice').disabled=true;view('home');
+Promise.all([fetch('photos.json').then(r=>r.json()),fetch('daily.json').then(r=>r.json()).catch(()=>[])]).then(([d,sc])=>{P=d;SCHED=sc;setCnt();$('daily').disabled=false;$('practice').disabled=false;home()})
+ .catch(()=>{$('htitle').textContent=T('fail');$('hsub').textContent=T('retry')});
 }
 </script>
 <script data-goatcounter="https://misaasta.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
