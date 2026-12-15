@@ -226,6 +226,10 @@ button:disabled{transform:none}
 .lst{color:var(--mute);font-size:14px;margin:6px 0}
 .lbr{margin:10px 0;padding:8px 12px;border:3px solid var(--ink);background:light-dark(#fff8ec,#2a2448);text-align:left}.lbr p{margin:0 0 4px;font:700 14px var(--fb);color:var(--mute)}
 .lbr div{display:flex;justify-content:space-between;gap:10px;font-size:15px;padding:2px 0}
+.lbr div.best{background:light-dark(#ffe9c4,#3d3166);margin:0 -6px;padding:2px 6px}.lbr b small{color:var(--mute);font-weight:400}
+.lwt{text-align:center;margin:12px 0 4px}.lwt b{display:block;font:700 22px/1.2 var(--fd);color:#e0524a}.lwt p{margin:4px 0;font:700 15px "Pixelify Sans",var(--fb);color:var(--mute)}
+.lwt div{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 12px;font-size:14px}.lwt span{color:var(--mute)}.lwt span.ok{color:light-dark(#2e7d3a,#7fdc8a);font-weight:700}
+.lcd{margin:12px 0 2px;text-align:center;font:700 14px "Pixelify Sans",var(--fb);color:var(--mute)}.lcd .tbar{height:10px;margin:6px 0 0;border-width:2px;box-shadow:2px 2px 0 #000}.lcd .tbar i{background:var(--btn)}
 .cmp .lrow{display:flex;justify-content:space-between;font-size:17px;margin:4px 0}
 .streak span .flm{width:14px;height:auto;image-rendering:pixelated;margin-top:-2px}
 .streak span.up{animation:sup .7s cubic-bezier(.2,.9,.3,1.6)}.streak span.up .flm{animation:flk .5s steps(2) 3}
@@ -298,12 +302,14 @@ button:disabled{transform:none}
  </div>
  <p class="hint" id="hint" data-t="hint">Lohista ajateljel või kasuta nuppe − ja +. Foto suurendamiseks puuduta seda.</p>
  <div id="ask"><button id="go" data-t="go">Paku!</button></div>
+ <div class="lwt" id="lwt" role="status" aria-live="polite" hidden></div>
  <div id="res" hidden>
-  <div class="legend"><span data-t="lg1">Sinu pakkumine</span><span class="a" id="lga" data-t="lg2">Õige aasta</span></div>
+  <div class="legend"><span data-t="lg1" id="lg1s">Sinu pakkumine</span><span class="a" id="lga" data-t="lg2">Õige aasta</span></div>
   <div class="verdict"><b id="rbig"></b><span class="plus" id="rplus"></span></div>
   <div class="lbr" id="lbr" hidden></div>
   <small class="cred" id="rcred"></small>
   <button id="next">Järgmine foto</button>
+  <div class="lcd" id="lcd" hidden><span id="lcdt"></span><div class="tbar"><i id="lcdf"></i></div></div>
  </div>
 </section>
 
@@ -364,6 +370,7 @@ button:disabled{transform:none}
 {
 const $=id=>document.getElementById(id);
 const ruPl=(n,a,b,c)=>{const m=n%10,h=n%100;return m===1&&h!==11?a:m>=2&&m<=4&&(h<12||h>14)?b:c};
+const rsec=n=>n%10===1&&n%100!==11?'секунду':n%10>=2&&n%10<=4&&(n%100<12||n%100>14)?'секунды':'секунд';
 const L10N={
 en:{statsB:'Statistics',helpB:'How to play',perr:'The photo failed to load.',pretry:'Try again',stTitle:'Your statistics',
 stTiles:['games','current streak','longest streak','best score','average','exact years','avg. error (yrs)','photos guessed'],stDist:'Score distribution',stCal:'Last 28 days',
@@ -371,7 +378,7 @@ stEmpty:'Nothing here yet. Play your first daily game and your stats will start 
 wk:['Mo','Tu','We','Th','Fr','Sa','Su'],mile:n=>`🎉 ${n}-day streak! Well done!`,cdLabel:'Next daily game',newDay:'A new daily game is ready!',challenge:'Can you beat my score?',
 shStreak:n=>`🔥 ${n}-day streak`,shared:'Shared! ✓',friends:'Play with friends',ltitle:'Friends game',linv:'Send this link to your friends (up to 4 players):',lcopy:'Copy invite link',lnameL:'Your name',lstartB:'Start game',lleave:'Leave',
 lconn:'Connecting…',lfail:'Connection failed. Try again.',lfull:'This lobby is full (4 players).',lyou:'you',lneed:'Waiting for friends. You need at least 2 players to start.',lready:'Everyone here? Press "Start game".',
-lwaithost:n=>`Waiting for ${n} to start the game.`,lwaitp:(a,b)=>`Waiting for others… (${a}/${b})`,lplayer:'Player',lstand:'Standings',lagain:'Back to lobby',lrnd:'Guesses for this photo',linvmsg:'Play "Mis aasta?" with me! Guess the year of old Estonian photos.',sub:'Old photo from Estonia. What year was it taken?',practice:'Endless game',
+lwaithost:n=>`Waiting for ${n} to start the game.`,lwaitp:(a,b)=>`Waiting for other players... (${a}/${b})`,tup:"Time's up!",noAns:'No answer',lnext:n=>`Next photo in ${n} second${n===1?'':'s'}`,lfinal:n=>`Final results in ${n} second${n===1?'':'s'}`,lplayer:'Player',lstand:'Standings',lagain:'Back to lobby',lrnd:'Guesses for this photo',linvmsg:'Play "Mis aasta?" with me! Guess the year of old Estonian photos.',sub:'Old photo from Estonia. What year was it taken?',practice:'Endless game',
 how:'<b>How to play?</b> Look at the photo and caption, drag the year into place on the timeline and press <b>Guess!</b> The closer you are, the more points: the exact year gives 1000, 5 years off about 500. In the daily game you have <b>15 seconds</b> per photo.',
 hint:'Drag on the timeline or use the − and + buttons. Tap the photo to enlarge it.',go:'Guess!',lg1:'Your guess',lg2:'Correct year',of5000:'points out of 5000',share:'Share result',
 sharehint:'Copy this text and send it to a friend:',again:'Keep playing (endless)',home2:'Home',back:'Back',aboutlink:'About',
@@ -405,7 +412,7 @@ stEmpty:'Пока пусто. Сыграй первую игру дня, и зд
 wk:['Пн','Вт','Ср','Чт','Пт','Сб','Вс'],mile:n=>`🎉 ${n} ${ruPl(n,'день','дня','дней')} подряд! Так держать!`,cdLabel:'Следующая игра дня',newDay:'Новая игра дня уже готова!',challenge:'Сможешь побить мой результат?',
 shStreak:n=>`🔥 ${n} ${ruPl(n,'день','дня','дней')} подряд`,shared:'Отправлено! ✓',friends:'Играть с друзьями',ltitle:'Игра с друзьями',linv:'Отправь эту ссылку друзьям (до 4 игроков):',lcopy:'Скопировать ссылку',lnameL:'Твоё имя',lstartB:'Начать игру',lleave:'Выйти',
 lconn:'Подключение…',lfail:'Не удалось подключиться. Попробуй ещё раз.',lfull:'Это лобби заполнено (4 игрока).',lyou:'ты',lneed:'Ждём друзей. Для начала нужно минимум 2 игрока.',lready:'Все на месте? Нажми «Начать игру».',
-lwaithost:n=>`Ждём, пока ${n} начнёт игру.`,lwaitp:(a,b)=>`Ждём остальных… (${a}/${b})`,lplayer:'Игрок',lstand:'Итоги',lagain:'Назад в лобби',lrnd:'Ответы на это фото',linvmsg:'Сыграй со мной в «Mis aasta?»! Угадай год старых эстонских фото.',sub:'Старое фото из Эстонии. В каком году его сняли?',practice:'Бесконечная игра',
+lwaithost:n=>`Ждём, пока ${n} начнёт игру.`,lwaitp:(a,b)=>`Ожидаем других игроков... (${a}/${b})`,tup:'Время вышло!',noAns:'Нет ответа',lnext:n=>`Следующее фото через ${n} ${rsec(n)}`,lfinal:n=>`Итоговые результаты через ${n} ${rsec(n)}`,lplayer:'Игрок',lstand:'Итоги',lagain:'Назад в лобби',lrnd:'Ответы на это фото',linvmsg:'Сыграй со мной в «Mis aasta?»! Угадай год старых эстонских фото.',sub:'Старое фото из Эстонии. В каком году его сняли?',practice:'Бесконечная игра',
 how:'<b>Как играть?</b> Посмотри на фото и подпись, передвинь год на шкале времени и нажми <b>Ответить!</b> Чем ближе, тем больше очков: точный год даёт 1000, ошибка в 5 лет — около 500. В игре дня на каждое фото даётся <b>15 секунд</b>.',
 hint:'Двигай ползунок на шкале или нажимай − и +. Нажми на фото, чтобы увеличить его.',go:'Ответить!',lg1:'Твой ответ',lg2:'Верный год',of5000:'очков из 5000',share:'Поделиться результатом',
 sharehint:'Скопируй этот текст и отправь другу:',again:'Играть дальше (бесконечно)',home2:'На главную',back:'Назад',aboutlink:'Об игре',
@@ -438,7 +445,7 @@ stTiles:['mängu','praegune seeria','pikim seeria','parim tulemus','keskmine','t
 stEmpty:'Siin on veel tühi. Mängi oma esimene päevamäng ja statistika hakkab kogunema!',calDone:(d,t)=>`${d}: ${t} punkti`,calMiss:d=>`${d}: mängimata`,calPre:d=>`${d}: enne statistika algust`,calToday:d=>`${d}: täna, veel mängimata`,
 wk:['E','T','K','N','R','L','P'],mile:n=>`🎉 ${n} päeva järjest! Tubli!`,cdLabel:'Järgmine päevamäng',newDay:'Uus päevamäng on valmis!',challenge:'Kas suudad mind üle teha?',
 shStreak:n=>`🔥 ${n} ${n===1?'päev':'päeva'} järjest`,shared:'Jagatud! ✓',lconn:'Ühendan…',lfail:'Ühendus ebaõnnestus. Proovi uuesti.',lfull:'See lobby on täis (4 mängijat).',lyou:'sina',lneed:'Ootan sõpru. Alustamiseks on vaja vähemalt 2 mängijat.',lready:'Kõik kohal? Vajuta „Alusta mängu“.',
-lwaithost:n=>`Ootame, kuni ${n} mängu alustab.`,lwaitp:(a,b)=>`Ootan teisi… (${a}/${b})`,lplayer:'Mängija',lstand:'Tulemused',lagain:'Tagasi lobbysse',lrnd:'Selle foto pakkumised',linvmsg:'Mängi minuga „Mis aasta?“! Arva ära vanade Eesti fotode aasta.',dayTitle:n=>`Päeva mäng #${n}`,doneSub:(t,e)=>`Tänane tehtud: ${t} punkti ${e}. Uued fotod homme!`,sub5:'5 fotot, kõigile samad. Uued fotod igal päeval.',
+lwaithost:n=>`Ootame, kuni ${n} mängu alustab.`,lwaitp:(a,b)=>`Ootame teisi mängijaid... (${a}/${b})`,tup:'Aeg sai otsa!',noAns:'Ei vastanud',lnext:n=>`Järgmine foto ${n} sekundi pärast`,lfinal:n=>`Lõpptulemused ${n} sekundi pärast`,lplayer:'Mängija',lstand:'Tulemused',lagain:'Tagasi lobbysse',lrnd:'Selle foto pakkumised',linvmsg:'Mängi minuga „Mis aasta?“! Arva ära vanade Eesti fotode aasta.',dayTitle:n=>`Päeva mäng #${n}`,doneSub:(t,e)=>`Tänane tehtud: ${t} punkti ${e}. Uued fotod homme!`,sub5:'5 fotot, kõigile samad. Uued fotod igal päeval.',
 seeToday:'Vaata tänast tulemust',cont:'Jätka tänast mängu',play:'Mängi tänast',
 streak:n=>`${n} ${n===1?'päev':'päeva'} järjest`,streak0:'Alusta seeriat: mängi iga päev',best:n=>`Parim: ${n}`,tiles:['mängu','keskmine','parim','pikim 🔥'],
 exact:'Täpselt! 🎯',near:d=>`Peaaegu! Vaid ${d} a mööda`,good:d=>`Hea! ${d} aastat mööda`,off:d=>`${d} aastat mööda`,
@@ -494,14 +501,14 @@ function countUp(el,to){el.dataset.v=to;if(RM||!to){el.textContent=to;return}con
 function view(id){document.body.dataset.v=id;for(const s of ['home','play','end','about','lobby'])$(s).hidden=s!==id;window.scrollTo(0,0)}
 const TL=15;let tmr=null;
 function stopT(){if(tmr){cancelAnimationFrame(tmr);tmr=null}}
-function startT(t0){stopT();$('tmr').hidden=false;
- const f=()=>{const left=Math.max(0,TL-(Date.now()-t0)/1000);$('tfill').style.transform=`scaleX(${left/TL})`;$('tnum').textContent=Math.ceil(left)+'s';$('tmr').classList.toggle('warn',left<=5);
-  if(left<=0){tmr=null;if(!locked){TOUT=true;$('go').click();TOUT=false}return}tmr=requestAnimationFrame(f)};f()}
-let GDAY=null,TOUT=false;
+function startT(dl){stopT();DL=dl;$('tmr').hidden=false;
+ const f=()=>{const left=Math.max(0,Math.min(TL,(DL-Date.now())/1000));$('tfill').style.transform=`scaleX(${left/TL})`;$('tnum').textContent=Math.ceil(left)+'s';$('tmr').classList.toggle('warn',left<=5);
+  if(left<=0){tmr=null;timeUp();return}tmr=requestAnimationFrame(f)};f()}
+let GDAY=null,DL=0;
 const progKey=()=>'arva-prog-'+(GDAY||tday());
 function saveProg(t0){if(mode==='daily')store.set(progKey(),{i,total,log:log.map(([p,g,s,to])=>[p.f,g,s,to?1:0]),t0})}
 function show(){
- $('lbr').hidden=true;$('next').disabled=false;
+ $('lbr').hidden=true;$('next').disabled=false;$('next').hidden=mode==='lobby';$('lcd').hidden=true;$('lwt').hidden=true;$('go').disabled=false;$('mkg').hidden=false;$('lg1s').hidden=false;DL=0;
  const ph=$('ph');ph.classList.remove('drop');void ph.offsetWidth;ph.classList.add('drop');
  const p=order[i];locked=false;$('perr').hidden=true;$('pic').onerror=()=>{if(order[i]===p&&!locked)$('perr').hidden=false};$('pic').src=p.f;$('cap').textContent=C(p);$('round').textContent=`${i+1} / ${order.length}`;
  $('ph').classList.toggle('flip',i%2===1);$('sl').disabled=false;$('minus').disabled=false;$('plus').disabled=false;$('sl').value=1950;setG(1950);
@@ -510,9 +517,10 @@ function show(){
  {const tp=document.querySelector('.tappi');if(tp)tp.remove();$('yr').classList.remove('win')}
  stopT();$('tmr').hidden=true;$('tmr').classList.remove('warn');
  if(mode==='daily'){const pr=store.get(progKey());let t0=pr&&pr.i===i&&pr.t0?pr.t0:0;
-  const go=()=>{if(!t0){t0=Date.now();saveProg(t0)}startT(t0)};
+  const go=()=>{if(!t0){t0=Date.now();saveProg(t0)}startT(t0+TL*1000)};
   if(t0)go();else if($('pic').complete&&$('pic').naturalWidth)go();else{$('pic').onload=()=>{$('pic').onload=null;if(order[i]===p&&!locked)go()}}}
- else if(mode==='lobby'){let st=0;const go=()=>{if(st)return;st=1;startT(Date.now())};$('lbr').hidden=true;$('next').disabled=false;if($('pic').complete&&$('pic').naturalWidth)go();else{$('pic').onload=()=>{$('pic').onload=null;if(order[i]===p&&!locked)go()}}}
+ else if(mode==='lobby'){$('go').disabled=true;const rd=()=>{if(order[i]===p&&LS&&LS.r===i)lsend('ready',{r:i})};
+  if($('pic').complete&&$('pic').naturalWidth)rd();else{$('pic').onload=()=>{$('pic').onload=null;rd()};const oe=$('pic').onerror;$('pic').onerror=()=>{oe();rd()}}}
 }
 function begin(m){
  mode=m;const d=tday();GDAY=m==='daily'?d:null;
@@ -646,36 +654,47 @@ function celebrate(){const y=$('yr');y.classList.remove('win');void y.offsetWidt
  const old=document.querySelector('.tappi');if(old)old.remove();const tp=document.createElement('span');tp.className='tappi';tp.textContent=T('tappi');$('yr').parentNode.append(tp);
  fireworks(false)}
 function resText(p,d){$('cap').innerHTML='';const yt=document.createElement('span');yt.className='yrtag';yt.textContent=p.y;$('cap').append(yt,document.createElement('br'),C(p));
- $('rbig').textContent=d===0?T('exact'):d<=3?T('near',d):d<=10?T('good',d):T('off',d);
+ $('rbig').textContent=d===null?T('tup'):d===0?T('exact'):d<=3?T('near',d):d<=10?T('good',d):T('off',d);
  const c=$('rcred');c.textContent=`${C(p)}. ${T('photo')}: ${p.a==='teadmata autor'?T('unk'):p.a}, ${p.l==='Public domain'?T('pd'):p.l}, `;const a=document.createElement('a');a.href=p.u;a.textContent='Wikimedia Commons';a.target='_blank';a.rel='noopener';c.append(a);
  $('next').textContent=i===order.length-1?T('result'):T('next')}
 const hitCol=d=>d===0?'#2e9e45':d<=3?'#4caf50':d<=10?'#f2c94c':d<=20?'#f08a4b':'#e0524a';
+function lockCtl(){locked=true;$('sl').disabled=true;$('minus').disabled=true;$('plus').disabled=true}
 $('go').addEventListener('click',()=>{
- if(locked)return;locked=true;$('sl').disabled=true;$('minus').disabled=true;$('plus').disabled=true;
- const p=order[i],g=+$('sl').value,d=Math.abs(g-p.y),s=pts(d),tmo=TOUT?1:0;total+=s;log.push([p,g,s,tmo]);
- if(mode==='lobby'&&LCH){LTO=Date.now();setTimeout(lcheck,20500);LCH.send({type:'broadcast',event:'guess',payload:{dev:LME.dev,r:i,g,s}})}
- stopT();if(mode==='daily'){i++;saveProg(0);i--}
- $('hint').hidden=true;$('ask').hidden=true;
- const m=$('mka'),gl=$('gapl'),yr=$('yr'),col=hitCol(d);
- m.classList.remove('land');m.style.transition='none';m.style.left=pos(g);m.style.background='#fff0e0';m.hidden=false;gl.hidden=true;
+ if(locked)return;
+ if(DL&&Date.now()>=DL){timeUp();return}
+ const g=+$('sl').value;
+ if(mode==='lobby'){lsubmit(g);return}
+ lockCtl();reveal(g,0,false);
+});
+function timeUp(){if(locked)return;lockCtl();if(mode==='lobby'){lui();return}reveal(null,1,false)}
+function reveal(g,to,lob){
+ const p=order[i],ans=typeof g==='number',d=ans?Math.abs(g-p.y):null,s=ans?pts(d):0;
+ if(!lob){total+=s;log.push([p,ans?g:null,s,to?1:0])}
+ stopT();DL=0;if(mode==='daily'){i++;saveProg(0);i--}
+ $('hint').hidden=true;$('ask').hidden=true;$('lwt').hidden=true;$('mkg').hidden=!ans;$('lg1s').hidden=!ans;
+ const m=$('mka'),gl=$('gapl'),yr=$('yr'),col=ans?hitCol(d):'#6b6478';
+ m.classList.remove('land');m.style.transition='none';gl.hidden=true;
+ const head=()=>{resText(p,d);$('rplus').textContent=ans?'+'+s:T('noAns')+' · +0'};
  const finish=()=>{
-  m.style.left=pos(p.y);m.style.background=col;m.classList.add('land');yr.textContent=p.y;yr.style.color=col;
-  gl.style.left=pos(Math.min(g,p.y));gl.style.width=d+'%';gl.style.background=col;gl.hidden=d===0;
-  $('score').textContent=total+T('pts');resText(p,d);
-  $('rplus').textContent='+'+s;if(d===0)celebrate();else if(d<=3)confetti(40);
+  m.style.left=pos(p.y);m.style.background=col;m.classList.add('land');m.hidden=false;yr.textContent=p.y;yr.style.color=col;
+  if(ans){gl.style.left=pos(Math.min(g,p.y));gl.style.width=d+'%';gl.style.background=col;gl.hidden=d===0}
+  $('score').textContent=total+T('pts');head();
+  if(ans&&d===0)celebrate();else if(ans&&d<=3)confetti(40);
   $('lga').style.setProperty('--c',col);
-  $('res').hidden=false;$('next').focus();if(mode==='lobby')lcheck();
+  $('res').hidden=false;if(!lob)$('next').focus();
  };
- if(d===0){finish();return}
- const D=Math.min(2600,450+d*30),t0=performance.now(),from=g,to=p.y;
- const st=getComputedStyle(document.documentElement),c0=[255,240,224],c1=col.match(/\w\w/g).map(h=>parseInt(h,16));
- const step=t=>{const k=Math.min(1,(t-t0)/D),e=1-(1-k)**3,v=Math.round(from+(to-from)*e);
+ if(lob){head();$('res').hidden=false}
+ if(!ans||d===0){finish();return}
+ m.style.left=pos(g);m.style.background='#fff0e0';m.hidden=false;
+ const D=lob?Math.min(900,300+d*15):Math.min(2600,450+d*30),t0=performance.now(),from=g,to2=p.y;
+ const c0=[255,240,224],c1=col.match(/\w\w/g).map(h=>parseInt(h,16));
+ const step=t=>{const k=Math.min(1,(t-t0)/D),e=1-(1-k)**3,v=Math.round(from+(to2-from)*e);
   m.style.left=pos(v);yr.textContent=v;
   const cc=c0.map((x,j)=>Math.round(x+(c1[j]-x)*k));m.style.background=`rgb(${cc})`;yr.style.color=k>.9?col:'';
   gl.hidden=v===from;gl.style.left=pos(Math.min(from,v));gl.style.width=Math.abs(v-from)+'%';gl.style.background=`rgb(${cc})`;
   if(k<1)requestAnimationFrame(step);else finish()};
  requestAnimationFrame(step);
-});
+}
 $('next').addEventListener('click',()=>{i++;if(i<order.length)show();else end()});
 const MILES=[3,7,14,30,50,100,200,365];
 function end(){
@@ -706,7 +725,7 @@ function renderEnd(t,emo,rows,re,up,mile){
  $('toast').textContent='';$('nextin').textContent='';if(mode==='daily'){if(GDAY===tday())setCd($('nextin'));else $('nextin').textContent=T('newDay')}$('estreak').hidden=mode!=='daily';if(mode==='daily')streakHTML($('estreak'),up&&!re,mile&&!re);if(mode==='daily')stats($('estats'));else $('estats').hidden=true;
  if(re){$('etot').dataset.v=t;$('etot').textContent=t}else countUp($('etot'),t);emo=emoOf(rows)||emo;$('emo').innerHTML='';[...emo].forEach((ch,k)=>{const sp=document.createElement('span');sp.textContent=ch;sp.style.animationDelay=(0.5+k*0.12)+'s';$('emo').append(sp)});if(t>=3500&&!re)setTimeout(()=>confetti(70),700);
  {const vv=T('verd'),v=t>4000?vv[0]:t>2000?vv[1]:vv[2];$('esub').textContent=mode==='daily'?T('dayV',dayNo(GDAY||tday()),v):v[0].toUpperCase()+v.slice(1)}
- {const h=T('hd');$('rows').innerHTML=`<div class="hd"><span>${h[0]}</span><span>${h[1]}</span></div>`}rows.forEach(([p,g,s,to])=>{const r=document.createElement('div');const l=document.createElement('span');l.textContent=`${C(p)} (${p.y})`;const v=document.createElement('b');const d=typeof p.y==='number'?Math.abs(g-p.y):null;v.textContent=g;const sm=document.createElement('small');const s1=document.createElement('small');s1.textContent=(to?'⏱ ':'')+(d===null?'':d===0?T('exactS'):T('offS',d));sm.textContent=`+${s}${T('pts')}`;v.append(s1,sm);r.append(l,v);$('rows').append(r)});
+ {const h=T('hd');$('rows').innerHTML=`<div class="hd"><span>${h[0]}</span><span>${h[1]}</span></div>`}rows.forEach(([p,g,s,to])=>{const r=document.createElement('div');const l=document.createElement('span');l.textContent=`${C(p)} (${p.y})`;const v=document.createElement('b');const d=typeof p.y==='number'&&typeof g==='number'?Math.abs(g-p.y):null;v.textContent=g===null||g===undefined?T('noAns'):g;const sm=document.createElement('small');const s1=document.createElement('small');s1.textContent=(to?'⏱ ':'')+(d===null?'':d===0?T('exactS'):T('offS',d));sm.textContent=`+${s}${T('pts')}`;v.append(s1,sm);r.append(l,v);$('rows').append(r)});
 }
 const shareUrl=()=>'https://misaasta.github.io/misaasta/'+(LANG!=='et'?'?lang='+LANG:'');
 function shareText(noUrl){const [t,,rows]=lastEnd,sq=emoOf(rows),url=noUrl?'':'\n'+shareUrl();
@@ -726,7 +745,7 @@ $('daily').addEventListener('click',()=>{
  if(r){mode='daily';GDAY=tday();const rows=(Array.isArray(r.log)?r.log:[]).map(([f,g,s,to])=>[P.find(p=>p.f===f)||{t:'?',y:'?'},g,s,to]);view('end');renderEnd(r.total,r.emo,rows)}else begin('daily');
 });
 /* sõbramäng */
-let SB=null,LCH=null,LCODE=null,LME=null,LPL=[],LGAME=null,LGU={},LTO=0;const LMAX=4;
+let LFIN=null,SB=null,LCH=null,LCODE=null,LME=null,LPL=[],LGAME=null,LGU={},LS=null,LTICK=0,LEMIT=['',0],LHOLD=0;const LMAX=4,LGRACE=800,LLOAD=5000,LRES=3000,PH=['load','guess','reveal'];
 function sbLoad(){return SB?Promise.resolve(SB):new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js';s.onload=()=>{try{SB=window.supabase.createClient(SB_URL,SB_KEY);ok(SB)}catch(e){no(e)}};s.onerror=no;document.head.append(s)})}
 const newCode=()=>Array.from(crypto.getRandomValues(new Uint8Array(5)),b=>'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[b%32]).join('');
 function lname(){let n=store.get('arva-name');if(!n){n=T('lplayer')+' '+(10+Math.floor(Math.random()*90));store.set('arva-name',n)}return n}
@@ -739,10 +758,11 @@ async function joinLobby(code){
  if(LCODE!==code)return;
  LME={dev:(crypto.randomUUID?crypto.randomUUID():String(Math.random()).slice(2)),name:lname(),t:Date.now()};
  const ch=SB.channel('lobby-'+code,{config:{presence:{key:LME.dev},broadcast:{self:true}}});LCH=ch;
- ch.on('presence',{event:'sync'},lsync).on('broadcast',{event:'start'},({payload})=>lstart(payload)).on('broadcast',{event:'guess'},({payload})=>lguess(payload))
-  .subscribe(async st=>{if(LCH!==ch)return;if(st==='SUBSCRIBED')await ch.track(LME);else if(st==='CHANNEL_ERROR'||st==='TIMED_OUT')$('lst').textContent=T('lfail')});
+ ch.on('presence',{event:'sync'},lsync).on('broadcast',{event:'start'},({payload})=>lstart(payload)).on('broadcast',{event:'guess'},({payload})=>lguess(payload)).on('broadcast',{event:'ready'},({payload})=>lrdy(payload)).on('broadcast',{event:'st'},({payload})=>lapply(payload)).on('broadcast',{event:'req'},({payload})=>lreq(payload))
+  .subscribe(async st=>{if(LCH!==ch)return;if(st==='SUBSCRIBED'){await ch.track(LME);if(LS)lsend('req',{k:LS.k})}else if(st==='CHANNEL_ERROR'||st==='TIMED_OUT')$('lst').textContent=T('lfail')});
 }
-function leaveLobby(){if(LCH){try{SB.removeChannel(LCH)}catch(e){}}LCH=null;LCODE=null;LGAME=null;LPL=[];
+function lstop(){clearInterval(LTICK);LTICK=0;LS=null}
+function leaveLobby(){lstop();if(LCH){try{SB.removeChannel(LCH)}catch(e){}}LCH=null;LCODE=null;LGAME=null;LPL=[];
  if(/[?&]lobby=/.test(location.search)){try{history.replaceState(null,'',location.pathname+(LANG!=='et'?'?lang='+LANG:''))}catch(e){}}}
 function lsync(){if(!LCH)return;const st=LCH.presenceState();LPL=Object.values(st).map(a=>a[0]).filter(Boolean).sort((a,b)=>a.t-b.t||(a.dev<b.dev?-1:1));
  const idx=LPL.findIndex(p=>p.dev===LME.dev);if(idx<0)return;
@@ -751,29 +771,73 @@ function lsync(){if(!LCH)return;const st=LCH.presenceState();LPL=Object.values(s
  pl.forEach((p,k)=>{const li=document.createElement('li');li.textContent=(k===0?'👑 ':'')+p.name+(p.dev===LME.dev?' ('+T('lyou')+')':'');$('lpl').append(li)});
  const host=pl[0].dev===LME.dev;$('lstart').hidden=!host;$('lstart').disabled=pl.length<2;
  $('lst').textContent=host?(pl.length<2?T('lneed'):T('lready')):T('lwaithost',pl[0].name);
- if(LGAME)lcheck()}
-function lstart(m){if(!m||!m.ids||!m.ids.includes(LME.dev))return;LGAME=m;LGU={};LTO=0;mode='lobby';
- order=pick(rng(m.seed));i=0;total=0;log=[];$('score').textContent='0'+T('pts');view('play');show()}
-function lguess(m){if(!LGAME||!m)return;(LGU[m.r]=LGU[m.r]||{})[m.dev]={g:m.g,s:m.s};lcheck();if(document.body.dataset.v==='end'&&mode==='lobby')lstand()}
+ if(LGAME)lui()}
+function lsend(ev,p){if(LCH&&LS)LCH.send({type:'broadcast',event:ev,payload:{gid:LS.gid,dev:LME.dev,...p}})}
+const lkey=(r,ph)=>r*3+PH.indexOf(ph);
+function lstart(m){if(!m||!m.ids||!m.ids.includes(LME.dev))return;const gid=String(m.gid||m.seed);if(LS&&LS.gid===gid)return;
+ lstop();LFIN=null;LGAME=m;LGU={};LS={gid,r:-1,ph:'',k:-1,t:0,ready:{},sub:{}};LEMIT=['',0];LHOLD=0;mode='lobby';
+ order=pick(rng(m.seed));i=0;total=0;log=[];$('score').textContent='0'+T('pts');view('play');
+ LTICK=setInterval(ltick,200);lapply({gid,r:0,ph:'load',left:LLOAD})}
+/* üks olek: load -> guess -> reveal; üleminekuid saadab host (esimene kohalolev mängija), teised võtavad üle kui host hilineb */
+function lapply(e){if(!LGAME||!LS||!e||String(e.gid)!==LS.gid||!PH.includes(e.ph))return;const r=+e.r;if(!(r>=0&&r<order.length))return;
+ const k=lkey(r,e.ph);if(k<=LS.k)return;
+ const jump=r!==LS.r;LS.k=k;LS.r=r;LS.ph=e.ph;LS.t=Date.now()+Math.max(0,Math.min(20000,+e.left||0));
+ if(e.hist)lhist(e.hist);
+ if(jump){LS.ready={};LS.sub={};i=r;show()}
+ if(e.sub&&typeof e.sub==='object')for(const[d,g]of Object.entries(e.sub))if(LGAME.ids.includes(d)&&Number.isInteger(g))LS.sub[d]=g;
+ if(e.ph==='guess'){if(LME.dev in LS.sub){lockCtl();$('ask').hidden=true}else{$('go').disabled=false}startT(LS.t)}
+ else if(e.ph==='reveal')lreveal();
+ lui()}
+function lhist(h){if(!h||typeof h!=='object')return;for(const[k,v]of Object.entries(h)){const r=+k;if(!(r>=0&&r<order.length)||!v||typeof v!=='object')continue;const o={};
+  for(const id of LGAME.ids){const x=v[id];o[id]=x&&Number.isInteger(x.g)&&Number.isInteger(x.s)&&x.s>=0&&x.s<=1000?{g:x.g,s:x.s,to:0}:{g:null,s:0,to:1}}LGU[r]=o}
+ log=[];total=0;Object.keys(LGU).map(Number).sort((a,b)=>a-b).forEach(r=>{const x=LGU[r][LME.dev];log.push([order[r],x.g,x.s,x.to]);total+=x.s});
+ $('score').textContent=total+T('pts')}
+function lrdy(m){if(LS&&m&&String(m.gid)===LS.gid&&+m.r===LS.r&&LS.ph==='load')LS.ready[m.dev]=1}
+function lguess(m){if(!LS||!m||String(m.gid)!==LS.gid||+m.r!==LS.r||LS.ph!=='guess'||!LGAME.ids.includes(m.dev)||m.dev in LS.sub)return;
+ const g=m.g;if(!Number.isInteger(g)||g<1900||g>2000||!(+m.left>0)||Date.now()>LS.t+LGRACE)return;LS.sub[m.dev]=g;lui()}
+function lsubmit(g){if(!LS||LS.ph!=='guess')return;if(Date.now()>=LS.t){timeUp();return}lockCtl();$('ask').hidden=true;$('hint').hidden=true;LS.sub[LME.dev]=g;lsend('guess',{r:LS.r,g,left:LS.t-Date.now()});lui()}
+function lreq(m){if(!m||!LGAME||String(m.dev)===LME.dev)return;
+ if(!LS){if(LFIN&&String(m.gid)===LFIN.gid&&lactive().filter(id=>id!==m.dev)[0]===LME.dev&&LCH)LCH.send({type:'broadcast',event:'st',payload:{gid:LFIN.gid,r:order.length-1,ph:'reveal',left:0,hist:LFIN.hist}});return}
+ if(String(m.gid)!==LS.gid||!(+m.k<LS.k))return;
+ const act=lactive().filter(id=>id!==m.dev);if(act[0]!==LME.dev)return;
+ LCH.send({type:'broadcast',event:'st',payload:{gid:LS.gid,r:LS.r,ph:LS.ph,left:Math.max(0,LS.t-Date.now()),hist:LGU,sub:LS.ph==='guess'?LS.sub:undefined}})}
+function lres(){const p=order[LS.r];return Object.fromEntries(LGAME.ids.map(id=>{const g=LS.sub[id];return[id,Number.isInteger(g)?{g,s:pts(Math.abs(g-p.y))}:{g:null,s:0}]}))}
+function ltick(){if(!LS||!LGAME||mode!=='lobby')return;const now=Date.now();
+ if(LS.ph==='reveal'){lcd();if(LS.r===order.length-1){if(now>=LS.t&&document.body.dataset.v==='play'){LFIN={gid:LS.gid,hist:LGU};lstop();end()}return}}
+ if(now<LHOLD)return;
+ const act=lactive(),rank=act.indexOf(LME.dev);if(rank<0)return;
+ const may=due=>now>=due+rank*2500;let e=null;
+ if(LS.ph==='load'){if((rank===0&&act.every(id=>LS.ready[id]))||may(LS.t))e={r:LS.r,ph:'guess',left:TL*1000}}
+ else if(LS.ph==='guess'){if((rank===0&&act.every(id=>id in LS.sub))||may(LS.t+LGRACE))e={r:LS.r,ph:'reveal',left:LRES,hist:{...LGU,[LS.r]:lres()}}}
+ else if(LS.ph==='reveal'){if(may(LS.t))e={r:LS.r+1,ph:'load',left:LLOAD}}
+ if(!e||!LCH)return;const key=LS.gid+':'+lkey(e.r,e.ph);if(LEMIT[0]===key&&now-LEMIT[1]<2000)return;LEMIT=[key,now];
+ LCH.send({type:'broadcast',event:'st',payload:{gid:LS.gid,...e}})}
+function lui(){const el=$('lwt');if(!LS||mode!=='lobby'||LS.ph!=='guess'||!locked){el.hidden=true;return}
+ const act=lactive(),n=act.filter(id=>id in LS.sub).length;el.hidden=false;
+ el.innerHTML=(LME.dev in LS.sub?'':`<b>${T('tup')}</b>`)+`<p>${T('lwaitp',n,act.length)}</p><div>`+act.map(id=>`<span class="${id in LS.sub?'ok':''}">${id in LS.sub?'✓':'…'} ${esc(LGAME.names[id]||'?')}</span>`).join('')+'</div>'}
+function lreveal(){stopT();DL=0;locked=false;lockCtl();const x=(LGU[LS.r]||{})[LME.dev]||{g:null,s:0,to:1};reveal(x.g,x.to,true);lboard();
+ const f=$('lcdf'),ms=Math.max(0,LS.t-Date.now());$('lcd').hidden=false;f.style.transition='none';f.style.transform='scaleX(1)';void f.offsetWidth;f.style.transition=`transform ${ms}ms steps(12,end)`;f.style.transform='scaleX(0)';lcd()}
+function lcd(){if(!LS||LS.ph!=='reveal')return;const n=Math.max(1,Math.ceil((LS.t-Date.now())/1000));$('lcdt').textContent=T(LS.r===order.length-1?'lfinal':'lnext',n)}
+function lboard(){if(!LS||!LGAME)return;const r=LGU[LS.r]||{},el=$('lbr');el.hidden=false;el.innerHTML=`<p>${T('lrnd')}</p>`;
+ const best=Math.max(-1,...LGAME.ids.map(id=>r[id]&&r[id].g!==null?r[id].s:-1));
+ LGAME.ids.forEach(id=>{const x=r[id]||{g:null,s:0},cum=Object.keys(LGU).filter(k=>+k<=LS.r).reduce((a,k)=>a+((LGU[k][id]||{}).s||0),0);
+  const d=document.createElement('div');if(x.g!==null&&x.s===best)d.className='best';
+  const a=document.createElement('span');a.textContent=(d.className?'★ ':'')+(LGAME.names[id]||'?')+(id===LME.dev?' ('+T('lyou')+')':'');
+  const b=document.createElement('b');b.textContent=(x.g===null?'⏱ '+T('noAns'):x.g)+` +${x.s}`;const c=document.createElement('small');c.textContent=` · ${cum}`+T('pts');b.append(c);d.append(a,b);el.append(d)})}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&LS&&mode==='lobby'){LHOLD=Date.now()+1500;lsend('req',{k:LS.k});if(LS.ph==='reveal')lcd()}});
 const lactive=()=>LGAME?LGAME.ids.filter(id=>LPL.some(p=>p.dev===id)||id===LME.dev):[];
-function lcheck(){if(mode!=='lobby'||!LGAME||document.body.dataset.v!=='play'||$('res').hidden)return;
- const r=LGU[i]||{},act=lactive(),done=act.filter(id=>r[id]).length,ok=done>=act.length||(LTO&&Date.now()-LTO>20000);
- const el=$('lbr');el.hidden=false;el.innerHTML=`<p>${T('lrnd')}</p>`;
- LGAME.ids.forEach(id=>{const d=document.createElement('div'),a=document.createElement('span'),b=document.createElement('b');a.textContent=(LGAME.names[id]||'?')+(id===LME.dev?' ('+T('lyou')+')':'');
-  const x=r[id];b.textContent=x?`${x.g} (+${x.s})`:'…';d.append(a,b);el.append(d)});
- $('next').disabled=!ok;$('next').textContent=ok?(i===order.length-1?T('result'):T('next')):T('lwaitp',done,act.length)}
 function lstand(){if(!LGAME)return;const tot=LGAME.ids.map(id=>[id,Object.values(LGU).reduce((a,r)=>a+(r[id]?r[id].s:0),0),Object.values(LGU).filter(r=>r[id]).length]).sort((a,b)=>b[1]-a[1]);
  const el=$('cmp');el.innerHTML=`<p class="pc">${T('lstand')}</p>`+tot.map(([id,s,n],k)=>`<p class="lrow"><span>${['🥇','🥈','🥉','4.'][k]} ${esc(LGAME.names[id]||'?')}${id===LME.dev?' ('+T('lyou')+')':''}${n<order.length?' …':''}</span><b>${s}</b></p>`).join('');el.hidden=false}
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 $('friends').addEventListener('click',()=>{track('lobby-create');joinLobby(newCode())});
 if(/claude/.test(location.hostname))$('friends').hidden=true;
-$('lstart').addEventListener('click',()=>{const pl=LPL.slice(0,LMAX);if(!LCH||pl.length<2)return;LCH.send({type:'broadcast',event:'start',payload:{seed:Math.floor(Math.random()*2147483647),ids:pl.map(p=>p.dev),names:Object.fromEntries(pl.map(p=>[p.dev,p.name]))}})});
+$('lstart').addEventListener('click',()=>{const pl=LPL.slice(0,LMAX);if(!LCH||pl.length<2)return;LCH.send({type:'broadcast',event:'start',payload:{gid:newCode()+Date.now().toString(36),seed:Math.floor(Math.random()*2147483647),ids:pl.map(p=>p.dev),names:Object.fromEntries(pl.map(p=>[p.dev,p.name]))}})});
 $('lleave').addEventListener('click',()=>{leaveLobby();home()});
 $('lname').addEventListener('change',()=>{const v=$('lname').value.trim().slice(0,16);if(!v)return;store.set('arva-name',v);if(LME){LME.name=v;if(LCH)LCH.track(LME)}});
 $('lcopy').addEventListener('click',async()=>{const u=lurl();if(navigator.share&&matchMedia('(pointer:coarse)').matches){try{await navigator.share({text:T('linvmsg'),url:u});return}catch(e){if(e.name==='AbortError')return}}
  try{await navigator.clipboard.writeText(u);$('lcopy').textContent=T('copied');setTimeout(()=>$('lcopy').textContent=T('lcopy'),2000)}catch(e){$('llink').select()}});
 $('practice').addEventListener('click',()=>begin('practice'));
-$('again').addEventListener('click',()=>{if(mode==='lobby'&&LCODE){LGAME=null;view('lobby');if(LCH)lsync();else joinLobby(LCODE)}else begin('practice')});
+$('again').addEventListener('click',()=>{if(mode==='lobby'&&LCODE){lstop();LGAME=null;view('lobby');if(LCH)lsync();else joinLobby(LCODE)}else begin('practice')});
 $('home2').addEventListener('click',()=>{leaveLobby();home()});
 let back='home';$('aboutlink').addEventListener('click',e=>{e.preventDefault();if(!$('about').hidden)return;back=['home','play','end'].find(id=>!$(id).hidden)||'home';view('about')});
 $('aboutback').addEventListener('click',()=>view(back));
@@ -781,7 +845,7 @@ function setCnt(){if(P.length)$('cnt').textContent=T('cnt',Math.floor(P.length/5
 document.querySelectorAll('#lang button').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.l===LANG)return;LANG=b.dataset.l;try{localStorage.setItem('arva-lang',LANG)}catch(e){}track('lang-'+LANG);if(!$('modal').hidden)closeModal();
  applyStatic();setCnt();const v=document.body.dataset.v;if(!P.length)return;
  if(v==='home')home();else if(v==='end'&&lastEnd)renderEnd(...lastEnd,true);else if(v==='lobby'){if(LCH)lsync();if(LCODE)$('llink').value=lurl()}
- else if(v==='play'&&order[i]){const p=order[i];$('score').textContent=total+T('pts');if($('res').hidden)$('cap').textContent=C(p);else{const lg=log[log.length-1];resText(p,Math.abs(lg[1]-p.y));lcheck()}}}));
+ else if(v==='play'&&order[i]){const p=order[i];$('score').textContent=total+T('pts');if($('res').hidden){$('cap').textContent=C(p);lui()}else if(mode==='lobby'&&LS&&LS.ph==='reveal'){const x=(LGU[LS.r]||{})[LME.dev]||{g:null,s:0};resText(p,x.g===null?null:Math.abs(x.g-p.y));$('rplus').textContent=x.g===null?T('noAns')+' · +0':'+'+x.s;lboard();lcd()}else{const lg=log[log.length-1];resText(p,typeof lg[1]==='number'?Math.abs(lg[1]-p.y):null);if(lg[1]===null)$('rplus').textContent=T('noAns')+' · +0'}}}));
 applyStatic();$('htitle').textContent=T('loading');$('daily').disabled=true;$('practice').disabled=true;view('home');
 Promise.all([fetch('photos.json').then(r=>r.json()),fetch('daily.json').then(r=>r.json()).catch(()=>[])]).then(([d,sc])=>{P=d;SCHED=sc;setCnt();$('daily').disabled=false;$('practice').disabled=false;const lc=new URLSearchParams(location.search).get('lobby');startTicker();if(lc&&/^[A-Z0-9]{5}$/.test(lc.toUpperCase())){track('lobby-join');joinLobby(lc.toUpperCase())}else home()})
  .catch(()=>{$('htitle').textContent=T('fail');$('hsub').textContent=T('retry')});
