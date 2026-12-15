@@ -486,7 +486,7 @@ $('home2').addEventListener('click',home);
 let back='home';$('aboutlink').addEventListener('click',e=>{e.preventDefault();if(!$('about').hidden)return;back=['home','play','end'].find(id=>!$(id).hidden)||'home';view('about')});
 $('aboutback').addEventListener('click',()=>view(back));
 $('htitle').textContent='Laen fotosid…';$('daily').disabled=true;$('practice').disabled=true;view('home');
-Promise.all([fetch('photos.json').then(r=>r.json()),fetch('daily.json').then(r=>r.json()).catch(()=>[])]).then(([d,sc])=>{P=d;SCHED=sc;$('cnt').textContent=`Kogus ${P.length} fotot aastatest 1900–2000.`;$('daily').disabled=false;$('practice').disabled=false;home()})
+Promise.all([fetch('photos.json').then(r=>r.json()),fetch('daily.json').then(r=>r.json()).catch(()=>[])]).then(([d,sc])=>{P=d;SCHED=sc;$('cnt').textContent=`Kogus ${Math.floor(P.length/50)*50}+ fotot aastatest 1900–2000.`;$('daily').disabled=false;$('practice').disabled=false;home()})
  .catch(()=>{$('htitle').textContent='Fotode laadimine ebaõnnestus';$('hsub').textContent='Proovi lehte uuesti laadida.'});
 }
 </script>
