@@ -281,7 +281,8 @@ button:disabled{transform:none}
  <div class="streak" id="streak"></div>
  <button id="daily">Mängi tänast</button>
  <p class="cdl" id="hcd" hidden></p>
- <button class="alt" id="practice" data-t="practice">Lõputu mäng</button>
+ <button class="alt" id="practice" data-t="practice">Vaba mäng</button>
+ <p class="cdl" data-t="freeD">5 juhuslikku fotot · Ajapiiranguta</p>
  <button class="alt" id="friends" data-t="friends">Mängi sõbraga</button>
  <div class="tools"><button type="button" class="tool" id="statsbtn"><img src="chart.png" alt=""><span data-t="statsB">Statistika</span></button><button type="button" class="tool" id="helpbtn" aria-label="?"><b>?</b><span data-t="helpB">Juhend</span></button></div>
  <div class="how" id="how" hidden><button type="button" class="hx" id="hx" aria-label="×">×</button><div data-t="how"><b>Kuidas mängida?</b> Vaata fotot ja allkirja, lohista ajateljel aasta paika ja vajuta <b>Paku!</b> Mida lähemal, seda rohkem punkte: täpne aasta annab 1000, 5 aastat mööda umbes 500. Päeva mängus on iga foto jaoks <b>15 sekundit</b>.</div></div>
@@ -335,12 +336,13 @@ button:disabled{transform:none}
  <div class="cmp" id="cmp" hidden></div>
  <div class="streak" id="estreak" hidden></div>
  <div class="stats" id="estats" hidden></div>
+ <button id="replay" class="sharebig" data-t="replay" hidden>Mängi uuesti</button>
  <button id="share" class="sharebig" data-t="share">Jaga tulemust</button>
  <p class="toast" id="toast" role="status" aria-live="polite"></p>
  <p id="sharehint" data-t="sharehint" hidden style="color:var(--mute);font-size:14px;margin:10px 0 4px">Kopeeri see tekst ja saada sõbrale:</p>
  <textarea id="sharebox" hidden readonly rows="7"></textarea>
  <div class="rows" id="rows"></div>
- <button class="alt" id="again" data-t="again">Mängi lõputult edasi</button>
+ <button class="alt" id="again" data-t="again">Proovi vaba mängu</button>
  <button class="alt" id="home2" data-t="home2">Avalehele</button>
 </section>
 
@@ -349,7 +351,7 @@ button:disabled{transform:none}
  <h2>Mängust</h2>
  <p><b>Mis aasta?</b> on Eesti ajaloo fotomäng. Näed vana fotot Eestist ja pead arvama, mis aastal see tehti: 1900 kuni 2000.</p>
  <h3>Päeva mäng</h3>
- <p>Iga päev on 5 uut fotot, kõigile mängijatele samad. Igast ajastust on üks: 1900–19, 1920–39, 1940–59, 1960–79 ja 1980–2000. Iga foto jaoks on aega 15 sekundit. Kui aeg saab otsa, läheb kirja liuguril olev aasta. Lõputus mängus taimerit pole. Uued fotod tulevad keskööl Eesti aja järgi. Mängi iga päev, siis kasvab su 🔥 seeria.</p>
+ <p>Iga päev on 5 uut fotot, kõigile mängijatele samad. Igast ajastust on üks: 1900–19, 1920–39, 1940–59, 1960–79 ja 1980–2000. Iga foto jaoks on aega 15 sekundit. Kui aeg saab otsa enne pakkumist, saad selle foto eest 0 punkti. Vabas mängus on 5 juhuslikku fotot ja ajapiirangut pole. Uued fotod tulevad keskööl Eesti aja järgi. Mängi iga päev, siis kasvab su 🔥 seeria.</p>
  <h3>Punktid</h3>
  <p>Iga foto eest saab kuni 1000 punkti, kokku kuni 5000. Mida kaugemal on pakkumine, seda kiiremini punktid kahanevad:</p>
  <table><tr><td>Täpne aasta</td><td><b>1000</b></td></tr><tr><td>1 aasta mööda</td><td><b>882</b></td></tr><tr><td>3 aastat</td><td><b>687</b></td></tr><tr><td>5 aastat</td><td><b>535</b></td></tr><tr><td>10 aastat</td><td><b>287</b></td></tr><tr><td>20 aastat</td><td><b>82</b></td></tr></table>
@@ -378,15 +380,15 @@ stEmpty:'Nothing here yet. Play your first daily game and your stats will start 
 wk:['Mo','Tu','We','Th','Fr','Sa','Su'],mile:n=>`🎉 ${n}-day streak! Well done!`,cdLabel:'Next daily game',newDay:'A new daily game is ready!',challenge:'Can you beat my score?',
 shStreak:n=>`🔥 ${n}-day streak`,shared:'Shared! ✓',friends:'Play with friends',ltitle:'Friends game',linv:'Send this link to your friends (up to 4 players):',lcopy:'Copy invite link',lnameL:'Your name',lstartB:'Start game',lleave:'Leave',
 lconn:'Connecting…',lfail:'Connection failed. Try again.',lfull:'This lobby is full (4 players).',lyou:'you',lneed:'Waiting for friends. You need at least 2 players to start.',lready:'Everyone here? Press "Start game".',
-lwaithost:n=>`Waiting for ${n} to start the game.`,lwaitp:(a,b)=>`Waiting for other players... (${a}/${b})`,tup:"Time's up!",noAns:'No answer',lnext:n=>`Next photo in ${n} second${n===1?'':'s'}`,lfinal:n=>`Final results in ${n} second${n===1?'':'s'}`,lplayer:'Player',lstand:'Standings',lagain:'Back to lobby',lrnd:'Guesses for this photo',linvmsg:'Play "Mis aasta?" with me! Guess the year of old Estonian photos.',sub:'Old photo from Estonia. What year was it taken?',practice:'Endless game',
+lwaithost:n=>`Waiting for ${n} to start the game.`,lwaitp:(a,b)=>`Waiting for other players... (${a}/${b})`,tup:"Time's up!",noAns:'No answer',lnext:n=>`Next photo in ${n} second${n===1?'':'s'}`,lfinal:n=>`Final results in ${n} second${n===1?'':'s'}`,lplayer:'Player',lstand:'Standings',lagain:'Back to lobby',lrnd:'Guesses for this photo',linvmsg:'Play "Mis aasta?" with me! Guess the year of old Estonian photos.',sub:'Old photo from Estonia. What year was it taken?',practice:'Free Play',freeD:'5 random photos · No time limit',replay:'Play again',
 how:'<b>How to play?</b> Look at the photo and caption, drag the year into place on the timeline and press <b>Guess!</b> The closer you are, the more points: the exact year gives 1000, 5 years off about 500. In the daily game you have <b>15 seconds</b> per photo.',
 hint:'Drag on the timeline or use the − and + buttons. Tap the photo to enlarge it.',go:'Guess!',lg1:'Your guess',lg2:'Correct year',of5000:'points out of 5000',share:'Share result',
-sharehint:'Copy this text and send it to a friend:',again:'Keep playing (endless)',home2:'Home',back:'Back',aboutlink:'About',
+sharehint:'Copy this text and send it to a friend:',again:'Try Free Play',home2:'Home',back:'Back',aboutlink:'About',
 foot:'Photos: Wikimedia Commons, freely licensed (public domain, CC0, CC BY, CC BY-SA). The author and licence are shown with each photo.',
 about:`<h2>About the game</h2>
  <p><b>Mis aasta?</b> ("What year?") is a photo game about Estonian history. You see an old photo from Estonia and guess the year it was taken, from 1900 to 2000.</p>
  <h3>Daily game</h3>
- <p>Every day there are 5 new photos, the same for all players. There is one from each era: 1900–19, 1920–39, 1940–59, 1960–79 and 1980–2000. You have 15 seconds per photo. When time runs out, the year on the slider counts as your guess. The endless game has no timer. New photos arrive at midnight Estonian time. Play every day to grow your 🔥 streak.</p>
+ <p>Every day there are 5 new photos, the same for all players. There is one from each era: 1900–19, 1920–39, 1940–59, 1960–79 and 1980–2000. You have 15 seconds per photo. If time runs out before you guess, that photo scores 0 points. Free Play has 5 random photos and no time limit. New photos arrive at midnight Estonian time. Play every day to grow your 🔥 streak.</p>
  <h3>Points</h3>
  <p>Each photo is worth up to 1000 points, 5000 in total. The further off your guess, the faster the points drop:</p>
  <table><tr><td>Exact year</td><td><b>1000</b></td></tr><tr><td>1 year off</td><td><b>882</b></td></tr><tr><td>3 years</td><td><b>687</b></td></tr><tr><td>5 years</td><td><b>535</b></td></tr><tr><td>10 years</td><td><b>287</b></td></tr><tr><td>20 years</td><td><b>82</b></td></tr></table>
@@ -404,7 +406,7 @@ exact:'Spot on! 🎯',near:d=>`So close! Only ${d} ${d===1?'year':'years'} off`,
 photo:'Photo',pd:'public domain',unk:'unknown author',next:'Next photo',result:'See result',nextIn:(h,m)=>`New photos in ${h} h ${m} min.`,
 first:"You're the first player today!",better:pc=>`You did better than ${pc}% of today's players`,played:(n,a)=>`Played today: <b>${n}</b> · average: <b>${a}</b> pts`,
 verd:['history expert! 🏆','a pretty good eye!','better luck next time!'],dayV:(n,v)=>`Daily game #${n}: ${v}`,hd:['Photo (correct year)','Your guess'],exactS:'exact!',offS:d=>`${d} yr off`,
-endless:'endless',copied:'Copied! ✓',loading:'Loading photos…',fail:'Could not load the photos',retry:'Try reloading the page.',
+endless:'Free Play',copied:'Copied! ✓',loading:'Loading photos…',fail:'Could not load the photos',retry:'Try reloading the page.',
 cnt:n=>`${n}+ photos from 1900–2000.`,tappi:'BULLSEYE!',alt:'Old photo from Estonia',minus:'One year earlier',plus:'One year later',year:'Year',pts:' pts'},
 ru:{statsB:'Статистика',helpB:'Как играть',perr:'Не удалось загрузить фото.',pretry:'Попробовать снова',stTitle:'Твоя статистика',
 stTiles:['игр','текущая серия','лучшая серия','лучший результат','среднее','точных лет','ср. ошибка (лет)','фото угадано'],stDist:'Распределение очков',stCal:'Последние 28 дней',
@@ -412,15 +414,15 @@ stEmpty:'Пока пусто. Сыграй первую игру дня, и зд
 wk:['Пн','Вт','Ср','Чт','Пт','Сб','Вс'],mile:n=>`🎉 ${n} ${ruPl(n,'день','дня','дней')} подряд! Так держать!`,cdLabel:'Следующая игра дня',newDay:'Новая игра дня уже готова!',challenge:'Сможешь побить мой результат?',
 shStreak:n=>`🔥 ${n} ${ruPl(n,'день','дня','дней')} подряд`,shared:'Отправлено! ✓',friends:'Играть с друзьями',ltitle:'Игра с друзьями',linv:'Отправь эту ссылку друзьям (до 4 игроков):',lcopy:'Скопировать ссылку',lnameL:'Твоё имя',lstartB:'Начать игру',lleave:'Выйти',
 lconn:'Подключение…',lfail:'Не удалось подключиться. Попробуй ещё раз.',lfull:'Это лобби заполнено (4 игрока).',lyou:'ты',lneed:'Ждём друзей. Для начала нужно минимум 2 игрока.',lready:'Все на месте? Нажми «Начать игру».',
-lwaithost:n=>`Ждём, пока ${n} начнёт игру.`,lwaitp:(a,b)=>`Ожидаем других игроков... (${a}/${b})`,tup:'Время вышло!',noAns:'Нет ответа',lnext:n=>`Следующее фото через ${n} ${rsec(n)}`,lfinal:n=>`Итоговые результаты через ${n} ${rsec(n)}`,lplayer:'Игрок',lstand:'Итоги',lagain:'Назад в лобби',lrnd:'Ответы на это фото',linvmsg:'Сыграй со мной в «Mis aasta?»! Угадай год старых эстонских фото.',sub:'Старое фото из Эстонии. В каком году его сняли?',practice:'Бесконечная игра',
+lwaithost:n=>`Ждём, пока ${n} начнёт игру.`,lwaitp:(a,b)=>`Ожидаем других игроков... (${a}/${b})`,tup:'Время вышло!',noAns:'Нет ответа',lnext:n=>`Следующее фото через ${n} ${rsec(n)}`,lfinal:n=>`Итоговые результаты через ${n} ${rsec(n)}`,lplayer:'Игрок',lstand:'Итоги',lagain:'Назад в лобби',lrnd:'Ответы на это фото',linvmsg:'Сыграй со мной в «Mis aasta?»! Угадай год старых эстонских фото.',sub:'Старое фото из Эстонии. В каком году его сняли?',practice:'Свободная игра',freeD:'5 случайных фотографий · Без ограничения времени',replay:'Играть снова',
 how:'<b>Как играть?</b> Посмотри на фото и подпись, передвинь год на шкале времени и нажми <b>Ответить!</b> Чем ближе, тем больше очков: точный год даёт 1000, ошибка в 5 лет — около 500. В игре дня на каждое фото даётся <b>15 секунд</b>.',
 hint:'Двигай ползунок на шкале или нажимай − и +. Нажми на фото, чтобы увеличить его.',go:'Ответить!',lg1:'Твой ответ',lg2:'Верный год',of5000:'очков из 5000',share:'Поделиться результатом',
-sharehint:'Скопируй этот текст и отправь другу:',again:'Играть дальше (бесконечно)',home2:'На главную',back:'Назад',aboutlink:'Об игре',
+sharehint:'Скопируй этот текст и отправь другу:',again:'Попробуй свободную игру',home2:'На главную',back:'Назад',aboutlink:'Об игре',
 foot:'Фото: Wikimedia Commons, со свободными лицензиями (общественное достояние, CC0, CC BY, CC BY-SA). Автор и лицензия указаны у каждого фото.',
 about:`<h2>Об игре</h2>
  <p><b>Mis aasta?</b> («Какой год?») — фотоигра об истории Эстонии. Ты видишь старое фото из Эстонии и угадываешь, в каком году его сняли: с 1900 по 2000.</p>
  <h3>Игра дня</h3>
- <p>Каждый день — 5 новых фото, одинаковых для всех игроков. По одному из каждой эпохи: 1900–19, 1920–39, 1940–59, 1960–79 и 1980–2000. На каждое фото даётся 15 секунд. Когда время выходит, засчитывается год на ползунке. В бесконечной игре таймера нет. Новые фото появляются в полночь по эстонскому времени. Играй каждый день, и твоя 🔥 серия будет расти.</p>
+ <p>Каждый день — 5 новых фото, одинаковых для всех игроков. По одному из каждой эпохи: 1900–19, 1920–39, 1940–59, 1960–79 и 1980–2000. На каждое фото даётся 15 секунд. Если время вышло до ответа, за это фото 0 очков. В свободной игре 5 случайных фотографий и нет ограничения времени. Новые фото появляются в полночь по эстонскому времени. Играй каждый день, и твоя 🔥 серия будет расти.</p>
  <h3>Очки</h3>
  <p>За каждое фото можно получить до 1000 очков, всего до 5000. Чем дальше ответ, тем быстрее убывают очки:</p>
  <table><tr><td>Точный год</td><td><b>1000</b></td></tr><tr><td>Ошибка 1 год</td><td><b>882</b></td></tr><tr><td>3 года</td><td><b>687</b></td></tr><tr><td>5 лет</td><td><b>535</b></td></tr><tr><td>10 лет</td><td><b>287</b></td></tr><tr><td>20 лет</td><td><b>82</b></td></tr></table>
@@ -438,7 +440,7 @@ exact:'Точно! 🎯',near:d=>`Почти! Ошибка всего ${d} ${ruP
 photo:'Фото',pd:'общественное достояние',unk:'неизвестный автор',next:'Следующее фото',result:'Посмотреть результат',nextIn:(h,m)=>`Новые фото через ${h} ч ${m} мин.`,
 first:'Ты первый игрок сегодня!',better:pc=>`Ты обошёл ${pc}% сегодняшних игроков`,played:(n,a)=>`Сегодня сыграли: <b>${n}</b> · среднее: <b>${a}</b> оч.`,
 verd:['знаток истории! 🏆','отличный глаз!','в следующий раз получится лучше!'],dayV:(n,v)=>`Игра дня #${n}: ${v}`,hd:['Фото (верный год)','Твой ответ'],exactS:'точно!',offS:d=>`ошибка ${d}`,
-endless:'бесконечная',copied:'Скопировано! ✓',loading:'Загрузка фото…',fail:'Не удалось загрузить фото',retry:'Попробуй перезагрузить страницу.',
+endless:'свободная игра',copied:'Скопировано! ✓',loading:'Загрузка фото…',fail:'Не удалось загрузить фото',retry:'Попробуй перезагрузить страницу.',
 cnt:n=>`${n}+ фото 1900–2000 годов.`,tappi:'В ТОЧКУ!',alt:'Старое фото из Эстонии',minus:'На год раньше',plus:'На год позже',year:'Год',pts:' оч.'},
 et:{statsB:'Statistika',helpB:'Juhend',perr:'Foto laadimine ebaõnnestus.',pretry:'Proovi uuesti',stTitle:'Sinu statistika',
 stTiles:['mängu','praegune seeria','pikim seeria','parim tulemus','keskmine','täpset aastat','keskm. viga (a)','fotot arvatud'],stDist:'Punktide jaotus',stCal:'Viimased 28 päeva',
@@ -452,7 +454,7 @@ exact:'Täpselt! 🎯',near:d=>`Peaaegu! Vaid ${d} a mööda`,good:d=>`Hea! ${d}
 photo:'Foto',pd:'avalik omand',unk:'teadmata autor',next:'Järgmine foto',result:'Vaata tulemust',nextIn:(h,m)=>`Uued fotod ${h} h ${m} min pärast.`,
 first:'Oled tänase päeva esimene mängija!',better:pc=>`Said paremini kui ${pc}% tänastest mängijatest`,played:(n,a)=>`Täna mänginud: <b>${n}</b> · keskmine: <b>${a}</b> p`,
 verd:['ajaloo ekspert! 🏆','päris hea silm!','järgmine kord läheb paremini!'],dayV:(n,v)=>`Päeva mäng #${n}: ${v}`,hd:['Foto (õige aasta)','Sinu pakkumine'],exactS:'täpne!',offS:d=>`${d} a mööda`,
-endless:'lõputu',copied:'Kopeeritud! ✓',loading:'Laen fotosid…',fail:'Fotode laadimine ebaõnnestus',retry:'Proovi lehte uuesti laadida.',
+endless:'vaba mäng',copied:'Kopeeritud! ✓',loading:'Laen fotosid…',fail:'Fotode laadimine ebaõnnestus',retry:'Proovi lehte uuesti laadida.',
 cnt:n=>`Kogus ${n}+ fotot aastatest 1900–2000.`,tappi:'TÄPPI!',alt:'Vana foto Eestist',minus:'Aasta võrra varem',plus:'Aasta võrra hiljem',year:'Aasta',pts:' p'}};
 let LANG=(()=>{const q=new URLSearchParams(location.search).get('lang');if(['et','en','ru'].includes(q))return q;try{const s=localStorage.getItem('arva-lang');if(['et','en','ru'].includes(s))return s}catch(e){}
  const ls=(navigator.languages||[navigator.language||'et']).map(x=>String(x).slice(0,2).toLowerCase());return ls[0]==='ru'?'ru':'et'})();
@@ -720,11 +722,11 @@ async function compare(t){const el=$('cmp');el.hidden=true;if(!SB_URL||mode!=='d
   el.hidden=false}catch(e){}}
 let lastEnd=null;
 function renderEnd(t,emo,rows,re,up,mile){
- lastEnd=[t,emo,rows];if(!re)compare(t);$('share').hidden=mode==='lobby';if(mode==='lobby'){lstand();setTimeout(()=>$('again').textContent=T('lagain'))}
+ lastEnd=[t,emo,rows];$('replay').hidden=mode!=='practice';$('again').hidden=mode==='practice';if(!re)compare(t);$('share').hidden=mode==='lobby';if(mode==='lobby'){lstand();setTimeout(()=>$('again').textContent=T('lagain'))}
  $('sharebox').hidden=true;$('sharehint').hidden=true;
  $('toast').textContent='';$('nextin').textContent='';if(mode==='daily'){if(GDAY===tday())setCd($('nextin'));else $('nextin').textContent=T('newDay')}$('estreak').hidden=mode!=='daily';if(mode==='daily')streakHTML($('estreak'),up&&!re,mile&&!re);if(mode==='daily')stats($('estats'));else $('estats').hidden=true;
  if(re){$('etot').dataset.v=t;$('etot').textContent=t}else countUp($('etot'),t);emo=emoOf(rows)||emo;$('emo').innerHTML='';[...emo].forEach((ch,k)=>{const sp=document.createElement('span');sp.textContent=ch;sp.style.animationDelay=(0.5+k*0.12)+'s';$('emo').append(sp)});if(t>=3500&&!re)setTimeout(()=>confetti(70),700);
- {const vv=T('verd'),v=t>4000?vv[0]:t>2000?vv[1]:vv[2];$('esub').textContent=mode==='daily'?T('dayV',dayNo(GDAY||tday()),v):v[0].toUpperCase()+v.slice(1)}
+ {const vv=T('verd'),v=t>4000?vv[0]:t>2000?vv[1]:vv[2];$('esub').textContent=mode==='daily'?T('dayV',dayNo(GDAY||tday()),v):mode==='practice'?T('practice')+' · '+v:v[0].toUpperCase()+v.slice(1)}
  {const h=T('hd');$('rows').innerHTML=`<div class="hd"><span>${h[0]}</span><span>${h[1]}</span></div>`}rows.forEach(([p,g,s,to])=>{const r=document.createElement('div');const l=document.createElement('span');l.textContent=`${C(p)} (${p.y})`;const v=document.createElement('b');const d=typeof p.y==='number'&&typeof g==='number'?Math.abs(g-p.y):null;v.textContent=g===null||g===undefined?T('noAns'):g;const sm=document.createElement('small');const s1=document.createElement('small');s1.textContent=(to?'⏱ ':'')+(d===null?'':d===0?T('exactS'):T('offS',d));sm.textContent=`+${s}${T('pts')}`;v.append(s1,sm);r.append(l,v);$('rows').append(r)});
 }
 const shareUrl=()=>'https://misaasta.github.io/misaasta/'+(LANG!=='et'?'?lang='+LANG:'');
@@ -837,6 +839,7 @@ $('lname').addEventListener('change',()=>{const v=$('lname').value.trim().slice(
 $('lcopy').addEventListener('click',async()=>{const u=lurl();if(navigator.share&&matchMedia('(pointer:coarse)').matches){try{await navigator.share({text:T('linvmsg'),url:u});return}catch(e){if(e.name==='AbortError')return}}
  try{await navigator.clipboard.writeText(u);$('lcopy').textContent=T('copied');setTimeout(()=>$('lcopy').textContent=T('lcopy'),2000)}catch(e){$('llink').select()}});
 $('practice').addEventListener('click',()=>begin('practice'));
+$('replay').addEventListener('click',()=>{track('endless-again');begin('practice')});
 $('again').addEventListener('click',()=>{if(mode==='lobby'&&LCODE){lstop();LGAME=null;view('lobby');if(LCH)lsync();else joinLobby(LCODE)}else begin('practice')});
 $('home2').addEventListener('click',()=>{leaveLobby();home()});
 let back='home';$('aboutlink').addEventListener('click',e=>{e.preventDefault();if(!$('about').hidden)return;back=['home','play','end'].find(id=>!$(id).hidden)||'home';view('about')});
